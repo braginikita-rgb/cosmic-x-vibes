@@ -35,7 +35,7 @@ export const presaleProducts: ReadonlyArray<MerchProduct> = [
 ];
 
 export type InstaMerchProduct = {
-  id: "tee" | "hoodie";
+  id: "tee" | "hoodie" | "white-hoodie";
   label: LocalizedText;
   images: string[];
   name: LocalizedText;
@@ -77,6 +77,25 @@ export const instasamkaProducts: ReadonlyArray<InstaMerchProduct> = [
     text: {
       ru: "Оверсайз-худи на молнии со стразами: звезда и надпись Insta Samka спереди, Popstar на спине.",
       en: "Oversized zip hoodie with rhinestones: star and Insta Samka script on the front, Popstar on the back.",
+    },
+    price: 80,
+    composition: MERCH_COMPOSITION,
+  },
+  {
+    id: "white-hoodie",
+    label: { ru: "Белая кофта", en: "White hoodie" },
+    images: [
+      "insta-white-hoodie-front",
+      "insta-white-hoodie-back",
+      "insta-white-hoodie-model-1",
+      "insta-white-hoodie-model-2",
+      "insta-white-hoodie-model-3",
+      "insta-white-hoodie-model-4",
+    ],
+    name: { ru: "Белая кофта Popstar на молнии", en: "White Popstar zip hoodie" },
+    text: {
+      ru: "Белое оверсайз-худи на молнии: розовый принт Popstar спереди, Popstar Insta Samka на спине и звезда из страз на капюшоне.",
+      en: "White oversized zip hoodie: pink Popstar print on the front, Popstar Insta Samka on the back and a rhinestone star on the hood.",
     },
     price: 80,
     composition: MERCH_COMPOSITION,
