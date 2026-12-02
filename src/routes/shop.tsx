@@ -8,7 +8,8 @@ export const Route = createFileRoute("/shop")({
       { title: "Магазин мерча — xXx Sound" },
       {
         name: "description",
-        content: "Предзаказ мерча xXx Sound: футболка и худи The Limba, кофта INSTASAMKA Popstar.",
+        content:
+          "Предзаказ мерча xXx Sound: футболка и худи The Limba, футболка и кофта INSTASAMKA Popstar.",
       },
       { property: "og:title", content: "Магазин мерча — xXx Sound" },
       { property: "og:description", content: "Футболка и худи Eastern EU Tour 2026 по цене предзаказа." },
