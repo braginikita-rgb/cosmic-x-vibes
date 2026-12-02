@@ -1,0 +1,97 @@
+import { useState } from "react";
+import { SectionHeading } from "@/components/section-heading";
+import { useI18n } from "@/lib/i18n";
+
+const BUY_URL = "https://www.impreza.events/instasamka";
+const SIZES = ["XS", "S", "M", "L", "XL"] as const;
+const IMAGES = [
+  "insta-hoodie-front",
+  "insta-hoodie-back",
+  "insta-hoodie-model-1",
+  "insta-hoodie-model-2",
+  "insta-hoodie-model-3",
+  "insta-hoodie-model-4",
+];
+
+export function InstasamkaMerch() {
+  const { lang } = useI18n();
+  const ru = lang === "ru";
+  const [active, setActive] = useState(0);
+  const [size, setSize] = useState<string | null>(null);
+  const img = IMAGES[active] ?? IMAGES[0];
+
+  return (
+    <section className="border-t border-border bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:py-24">
+        <SectionHeading tag="INSTASAMKA" title="MERCH" />
+        <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
+          <div>
+            <img
+              src={`/media/${img}.webp`}
+              srcSet={`/media/${img}-500.webp 500w, /media/${img}.webp 1000w`}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt={ru ? "Кофта INSTASAMKA Popstar" : "INSTASAMKA Popstar hoodie"}
+              width={1000}
+              height={1250}
+              decoding="async"
+              className="aspect-[4/5] w-full bg-card object-cover"
+            />
+            <div className="mt-3 grid grid-cols-6 gap-2">
+              {IMAGES.map((name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`${ru ? "Фото" : "Photo"} ${i + 1}`}
+                  className={`overflow-hidden border-2 ${i === active ? "border-accent" : "border-transparent"}`}
+                >
+                  <img src={`/media/${name}-500.webp`} alt="" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent">INSTASAMKA World Tour 2027</p>
+            <h3 className="mt-3 font-sans text-3xl font-black uppercase leading-tight sm:text-4xl">
+              {ru ? "Кофта Popstar на молнии" : "Popstar zip hoodie"}
+            </h3>
+            <p className="mt-4 text-muted-foreground">
+              {ru
+                ? "Оверсайз-худи на молнии со стразами: звезда и надпись Insta Samka спереди, Popstar на спине."
+                : "Oversized zip hoodie with rhinestones: star and Insta Samka script on the front, Popstar on the back."}
+            </p>
+
+            <p className="mt-8 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+              {ru ? "Размер" : "Size"}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SIZES.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSize(s)}
+                  aria-pressed={size === s}
+                  className={`min-w-14 border px-4 py-3 font-mono text-sm font-bold transition-colors ${
+                    size === s ? "border-accent bg-accent text-white" : "border-foreground hover:border-accent hover:text-accent"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+
+            <a
+              href={BUY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex w-full items-center justify-center bg-accent px-5 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-accent/90"
+            >
+              {ru ? "Купить" : "Buy"}{size ? ` · ${size}` : ""}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

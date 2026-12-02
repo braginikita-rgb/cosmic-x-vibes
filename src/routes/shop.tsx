@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PresaleMerch } from "@/components/presale-merch";
+import { InstasamkaMerch } from "@/components/instasamka-merch";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -7,7 +8,7 @@ export const Route = createFileRoute("/shop")({
       { title: "Магазин мерча — xXx Sound" },
       {
         name: "description",
-        content: "Предзаказ мерча xXx Sound: футболка и худи Eastern EU Tour 2026.",
+        content: "Предзаказ мерча xXx Sound: футболка и худи The Limba, кофта INSTASAMKA Popstar.",
       },
       { property: "og:title", content: "Магазин мерча — xXx Sound" },
       { property: "og:description", content: "Футболка и худи Eastern EU Tour 2026 по цене предзаказа." },
@@ -19,5 +20,10 @@ export const Route = createFileRoute("/shop")({
 });
 
 function Shop() {
-  return <PresaleMerch />;
+  return (
+    <>
+      <PresaleMerch />
+      <InstasamkaMerch />
+    </>
+  );
 }
