@@ -9,7 +9,7 @@ type PresaleMerchProps = {
 };
 
 export function PresaleMerch({ compact = false }: PresaleMerchProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <section className={compact ? "border-y border-border bg-card" : "bg-background"}>
@@ -63,6 +63,12 @@ export function PresaleMerch({ compact = false }: PresaleMerchProps) {
                     <span className="text-3xl text-accent">€{product.currentPrice}</span>
                   </p>
                 </div>
+                <p className="mt-4 border-l-2 border-accent pl-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-foreground">
+                  {t("merch.composition")}
+                  <span className="ml-2 text-accent">
+                    {lang === "ru" ? product.composition.ru : product.composition.en}
+                  </span>
+                </p>
                 <a
                   href={product.buyUrl}
                   target="_blank"

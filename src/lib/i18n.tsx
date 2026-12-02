@@ -58,6 +58,7 @@ const dict = {
     "merch.front": "Спереди",
     "merch.back": "Сзади",
     "merch.buy": "Купить",
+    "merch.composition": "Состав",
 
     "social.tag": "Соцсети",
 
@@ -200,6 +201,7 @@ const dict = {
     "merch.front": "Front",
     "merch.back": "Back",
     "merch.buy": "Buy",
+    "merch.composition": "Composition",
 
     "social.tag": "Socials",
 
