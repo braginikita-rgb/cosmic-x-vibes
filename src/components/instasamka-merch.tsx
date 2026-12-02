@@ -57,7 +57,10 @@ export function InstasamkaMerch() {
               decoding="async"
               className="aspect-[4/5] w-full bg-card object-cover"
             />
-            <div className="mt-3 grid grid-cols-6 gap-2">
+            <div
+              className="mt-3 grid gap-2"
+              style={{ gridTemplateColumns: `repeat(${product.images.length}, minmax(0, 1fr))` }}
+            >
               {product.images.map((name, i) => (
                 <button
                   key={name}

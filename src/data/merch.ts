@@ -53,8 +53,6 @@ export const instasamkaProducts: ReadonlyArray<InstaMerchProduct> = [
       "insta-tee-back",
       "insta-tee-model-1",
       "insta-tee-model-2",
-      "insta-tee-model-3",
-      "insta-tee-model-4",
     ],
     name: { ru: "Футболка Popstar", en: "Popstar T-shirt" },
     text: {
