@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { artists, showsByArtist, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
+import { Countdown } from "@/components/countdown";
+import { QueueButton } from "@/components/queue-button";
 
 const artistIds = artists.map((a) => a.id);
 
@@ -11,11 +13,11 @@ export const Route = createFileRoute("/tickets")({
   },
   head: () => ({
     meta: [
-      { title: "Билеты на концерты INSTASAMKA и The Limba — xXx Sound" },
+      { title: "Билеты: Rocket и Lildrughill, INSTASAMKA, The Limba — xXx Sound" },
       {
         name: "description",
         content:
-          "Билеты на INSTASAMKA World Tour 2027 (Тбилиси, Батуми, Ереван, Барселона, Франкфурт, Амстердам, Кёльн, Вена, Прага, Варшава, Берлин, Будапешт, Кишинёв) и The Limba в апреле 2027.",
+          "Rocket и Lildrughill — тур в апреле 2027: Кёльн, Франкфурт, Прага, Варшава, Братислава, Белград. Билеты на INSTASAMKA World Tour 2027 (Тбилиси, Батуми, Ереван, Барселона, Франкфурт, Амстердам, Кёльн, Вена, Прага, Варшава, Берлин, Будапешт, Кишинёв) и The Limba в апреле 2027.",
       },
       { property: "og:title", content: "Билеты на концерты — xXx Sound" },
       {
@@ -76,6 +78,12 @@ function Tickets() {
                 {shows.length} {t("tickets.dates")}
               </p>
             </div>
+            {a.saleStartsAt && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-5 bg-foreground px-5 py-5 text-background">
+                <Countdown target={a.saleStartsAt} />
+                <QueueButton artist={a.id} artistName={a.name} />
+              </div>
+            )}
             <ul>
               {shows.map((show) => {
                 const row = (
@@ -94,7 +102,14 @@ function Tickets() {
                     </div>
                   </>
                 );
-                const cta = show.ticketUrl ? (
+                const cta = a.saleStartsAt && !show.ticketUrl ? (
+                  <QueueButton
+                    artist={a.id}
+                    artistName={a.name}
+                    className="col-span-2 w-full sm:col-span-1 sm:w-auto"
+                    small
+                  />
+                ) : show.ticketUrl ? (
                   <span className="bar-label col-span-2 w-full bg-accent text-center text-[10px] text-accent-foreground sm:col-span-1 sm:w-auto">
                     {t("tickets.buy")}
                   </span>

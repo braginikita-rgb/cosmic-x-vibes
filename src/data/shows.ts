@@ -1,6 +1,14 @@
-export type ArtistId = "the-limba" | "instasamka";
+export type ArtistId = "the-limba" | "instasamka" | "rocket-lildrughill";
 
-export const artists: { id: ArtistId; name: string; tour: string }[] = [
+/** `saleStartsAt` (ISO time): tickets are not on sale yet — the site shows a countdown and a queue instead of buy links. */
+export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?: string }[] = [
+  {
+    id: "rocket-lildrughill",
+    name: "ROCKET × LILDRUGHILL",
+    tour: "Europe Tour 2027",
+    // Temporary date until the real sale start is confirmed.
+    saleStartsAt: "2026-12-20T12:00:00+01:00",
+  },
   { id: "instasamka", name: "INSTASAMKA", tour: "World Tour 2027" },
   { id: "the-limba", name: "The Limba", tour: "Eastern EU Tour" },
 ];
@@ -227,6 +235,72 @@ export const upcoming: Show[] = ([
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
   },
+  {
+    id: "18",
+    date: "03.04",
+    year: 2027,
+    day: "СБ",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Кёльн",
+    venue: "Club Bahnhof Ehrenfeld",
+    address: "",
+  },
+  {
+    id: "19",
+    date: "04.04",
+    year: 2027,
+    day: "ВС",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Франкфурт",
+    venue: "DAS BETT",
+    address: "",
+  },
+  {
+    id: "20",
+    date: "08.04",
+    year: 2027,
+    day: "ЧТ",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Прага",
+    venue: "OX Club",
+    address: "",
+  },
+  {
+    id: "21",
+    date: "11.04",
+    year: 2027,
+    day: "ВС",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Варшава",
+    venue: "Proxima",
+    address: "",
+  },
+  {
+    id: "22",
+    date: "18.04",
+    year: 2027,
+    day: "ВС",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Братислава",
+    venue: "Majestic",
+    address: "",
+  },
+  {
+    id: "23",
+    date: "19.04",
+    year: 2027,
+    day: "ПН",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Белград",
+    venue: "Zappa Barka",
+    address: "",
+  },
 ] as Show[]).sort((a, b) => sortKey(a) - sortKey(b));
 
 function sortKey(show: Show) {
@@ -235,3 +309,5 @@ function sortKey(show: Show) {
 }
 
 export const showsByArtist = (artist: ArtistId) => upcoming.filter((show) => show.artist === artist);
+
+export const artistById = (id: ArtistId) => artists.find((a) => a.id === id);

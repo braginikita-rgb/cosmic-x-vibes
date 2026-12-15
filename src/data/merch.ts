@@ -101,3 +101,6 @@ export const instasamkaProducts: ReadonlyArray<InstaMerchProduct> = [
     composition: MERCH_COMPOSITION,
   },
 ];
+
+/** INSTASAMKA merch stays hidden on the site until the owner says to show it. */
+export const INSTASAMKA_MERCH_LIVE = false;

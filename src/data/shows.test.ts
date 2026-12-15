@@ -77,3 +77,26 @@ describe("INSTASAMKA World Tour 2027", () => {
     assert.deepEqual(dates, [...dates].sort((a, b) => a - b));
   });
 });
+describe("Rocket & Lildrughill April 2027 tour", () => {
+  const shows = upcoming.filter((s) => s.artist === "rocket-lildrughill");
+  const expected: [string, string, string][] = [
+    ["Кёльн", "03.04", "Club Bahnhof Ehrenfeld"],
+    ["Франкфурт", "04.04", "DAS BETT"],
+    ["Прага", "08.04", "OX Club"],
+    ["Варшава", "11.04", "Proxima"],
+    ["Братислава", "18.04", "Majestic"],
+    ["Белград", "19.04", "Zappa Barka"],
+  ];
+  test("has six shows", () => assert.equal(shows.length, 6));
+  for (const [city, date, venue] of expected) {
+    test(`${city} is ${date} at ${venue}`, () => {
+      const s = shows.find((x) => x.city === city);
+      assert.equal(s?.date, date);
+      assert.equal(s?.venue, venue);
+      assert.equal(s?.year, 2027);
+    });
+  }
+  test("no buy links before sales open", () => {
+    assert.ok(shows.every((s) => !s.ticketUrl));
+  });
+});

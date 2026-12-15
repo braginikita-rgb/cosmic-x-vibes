@@ -143,6 +143,8 @@ const dict = {
     "city.Амстердам": "Амстердам",
     "city.Кёльн": "Кёльн",
     "city.Берлин": "Берлин",
+    "city.Братислава": "Братислава",
+    "city.Белград": "Белград",
 
     "day.СБ": "СБ",
     "day.ВС": "ВС",
@@ -286,6 +288,8 @@ const dict = {
     "city.Амстердам": "Amsterdam",
     "city.Кёльн": "Cologne",
     "city.Берлин": "Berlin",
+    "city.Братислава": "Bratislava",
+    "city.Белград": "Belgrade",
 
     "day.СБ": "SAT",
     "day.ВС": "SUN",

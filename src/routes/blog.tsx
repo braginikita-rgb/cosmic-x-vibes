@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useDataText, useI18n } from "@/lib/i18n";
 import { showsByArtist } from "@/data/shows";
+import { PresaleAnnounce } from "@/components/presale-announce";
 const upcoming = showsByArtist("the-limba");
 const poster = { url: "/media/the-limba-postponement.webp" };
 const smallPoster = { url: "/media/the-limba-postponement-400.webp" };
@@ -61,6 +62,7 @@ function Blog() {
 
   return (
     <>
+    <PresaleAnnounce news />
     <InstasamkaPost />
     <article className="overflow-hidden border-t-2 border-foreground bg-background">
       <header className="mx-auto max-w-7xl px-5 pb-12 pt-12 sm:pb-16 sm:pt-20">
