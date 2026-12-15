@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HeroStage } from "@/components/hero-stage";
 import { ArtistPoster } from "@/components/artist-poster";
 import { PresaleAnnounce } from "@/components/presale-announce";
-import { PresaleMerch } from "@/components/presale-merch";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +36,6 @@ function Index() {
       <HeroStage />
       <PresaleAnnounce />
       <ArtistPoster artist="instasamka" id="instasamka" />
-      <PresaleMerch compact />
     </>
   );
 }

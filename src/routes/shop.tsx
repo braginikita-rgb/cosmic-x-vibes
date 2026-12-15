@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PresaleMerch } from "@/components/presale-merch";
 import { InstasamkaMerch } from "@/components/instasamka-merch";
 import { INSTASAMKA_MERCH_LIVE } from "@/data/merch";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -10,10 +10,10 @@ export const Route = createFileRoute("/shop")({
       {
         name: "description",
         content:
-          "Предзаказ мерча xXx Sound: футболка и худи The Limba.",
+          "Магазин мерча xXx Sound. Новые коллекции скоро появятся.",
       },
       { property: "og:title", content: "Магазин мерча — xXx Sound" },
-      { property: "og:description", content: "Футболка и худи Eastern EU Tour 2026 по цене предзаказа." },
+      { property: "og:description", content: "Магазин мерча xXx Sound. Новые коллекции скоро появятся." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,10 +22,14 @@ export const Route = createFileRoute("/shop")({
 });
 
 function Shop() {
+  const { t } = useI18n();
   return (
     <>
-      <PresaleMerch />
-      {INSTASAMKA_MERCH_LIVE && <InstasamkaMerch />}
+      {INSTASAMKA_MERCH_LIVE ? <InstasamkaMerch /> : (
+        <section className="flex min-h-[60vh] items-center justify-center bg-background px-5 py-24 text-center">
+          <h1 className="text-5xl sm:text-7xl">{t("shop.title")}</h1>
+        </section>
+      )}
     </>
   );
 }
