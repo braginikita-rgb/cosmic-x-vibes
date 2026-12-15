@@ -19,4 +19,5 @@
 - [x] Verify the refund page, footer link, mobile layout, and build
 
 - [x] Set Rocket × Lildrughill sale countdown to December 19 and verify
-- [ ] Confirm exact sale time (temporarily 12:00 Prague time)
+- [x] Confirm exact sale time: December 19, 00:00 Moscow time
+- [x] Verify countdown timezone conversion

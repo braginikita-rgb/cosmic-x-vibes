@@ -6,8 +6,8 @@ export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?:
     id: "rocket-lildrughill",
     name: "ROCKET × LILDRUGHILL",
     tour: "Europe Tour 2027",
-    // Confirmed sale date; noon Prague time is temporary until the hour is confirmed.
-    saleStartsAt: "2026-12-19T12:00:00+01:00",
+    // Confirmed sale start: midnight Moscow time.
+    saleStartsAt: "2026-12-19T00:00:00+03:00",
   },
   { id: "instasamka", name: "INSTASAMKA", tour: "World Tour 2027" },
   { id: "the-limba", name: "The Limba", tour: "Eastern EU Tour" },
