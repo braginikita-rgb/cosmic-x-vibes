@@ -21,3 +21,4 @@
 - [x] Set Rocket × Lildrughill sale countdown to December 19 and verify
 - [x] Confirm exact sale time: December 19, 00:00 Moscow time
 - [x] Verify countdown timezone conversion
+- [ ] Send queue confirmation email with assigned number after signup — waiting for sender-domain setup
