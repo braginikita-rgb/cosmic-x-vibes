@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { upcoming } from "./shows";
+import { artistById, upcoming } from "./shows";
 
 describe("The Limba April reschedule", () => {
   const limba = upcoming.filter((s) => s.artist === "the-limba");
@@ -78,6 +78,9 @@ describe("INSTASAMKA World Tour 2027", () => {
   });
 });
 describe("Rocket & Lildrughill April 2027 tour", () => {
+  test("ticket sales start December 19, 2026", () => {
+    assert.equal(artistById("rocket-lildrughill")?.saleStartsAt?.slice(0, 10), "2026-12-19");
+  });
   const shows = upcoming.filter((s) => s.artist === "rocket-lildrughill");
   const expected: [string, string, string][] = [
     ["Кёльн", "03.04", "Club Bahnhof Ehrenfeld"],

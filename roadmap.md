@@ -17,3 +17,6 @@
 - [x] Verify pages, links, language switch, layout, and build
 - [x] Add Terms and Refund Policy from the supplied document
 - [x] Verify the refund page, footer link, mobile layout, and build
+
+- [x] Set Rocket × Lildrughill sale countdown to December 19 and verify
+- [ ] Confirm exact sale time (temporarily 12:00 Prague time)
