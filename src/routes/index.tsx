@@ -37,8 +37,6 @@ function Index() {
       <HeroStage />
       <PresaleAnnounce />
       <ArtistPoster artist="instasamka" id="instasamka" />
-      <div className="bg-foreground"><div className="mx-auto h-px max-w-7xl bg-background/20" /></div>
-      <ArtistPoster />
       <PresaleMerch compact />
     </>
   );
