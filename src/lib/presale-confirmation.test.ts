@@ -185,6 +185,35 @@ describe("presale confirmation send", () => {
     }
   });
 
+  it("keeps one confirmation for the same email with different case, spaces and language", async () => {
+    const { deps, delivered } = setup();
+    const entries = new Map<string, { position: number; entryId: number }>();
+    const queue = {
+      async join(input: { email: string }) {
+        // The live join function uses lower(trim(p_email)) and a unique artist/email index.
+        const key = input.email.trim().toLowerCase();
+        let saved = entries.get(key);
+        if (!saved) {
+          saved = { position: 137, entryId: 1 };
+          entries.set(key, saved);
+        }
+        return saved;
+      },
+      sendConfirmation: (input: typeof entry) => sendPresaleConfirmation(input, deps),
+    };
+    for (const [email, lang] of [["fan@example.com", "ru"], ["  FAN@EXAMPLE.COM  ", "en"], ["fan@example.com", "ru"]]) {
+      const response = await handlePresaleSignup(new Request("https://cosmic-x-vibes.lovable.app/api/presale-queue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: "https://xxxsoundxxx.com" },
+        body: JSON.stringify({ artist: "rocket-lildrughill", email, lang, consent: true }),
+      }), queue);
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), { position: 137, email: "sent" });
+    }
+    assert.equal(entries.size, 1);
+    assert.equal(delivered.length, 1);
+  });
+
   it("retries a refusal only after the waiting time, and three times at most", async () => {
     const limited: HostingerOutcome = { kind: "retry", code: "ERR_TOO_MANY", retryAfterSeconds: 60 };
     const { deps, store, delivered } = setup([limited]);

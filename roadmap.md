@@ -23,10 +23,9 @@
 - [x] Verify countdown timezone conversion
 - [x] PRE ORDER window with consent checkbox, server-side consent check, teaser confirmation email, Privacy Policy section 5
 - [x] Consent migration applied as `drizzle/migrations/0001_presale_queue_consent.sql`; server-only function verified with the service key
-- [ ] Published site answered 500 on every page (server bundle called createRequire); fixed in `vite.config.ts`, verified in a local Worker — goes live with the owner's next publish
-- [ ] Owner adds the `HOSTINGER_MAIL_TOKEN` secret (Project Settings → Secrets); until then PRE ORDER signups are saved and no confirmation is sent
-- [ ] Unsubscribe requests arrive by email at info@xxxsoundxxx.com and are handled by hand: set `presale_queue.unsubscribed_at` for that address
-- [ ] xxxsoundxxx.com answers `/api/presale-queue` with the site HTML (no live API there) — PRE ORDER there depends on the published Lovable URL
-- [ ] Publish — waiting for the owner's explicit command; afterwards rebuild and upload the static copy to Hostinger
-- [ ] First real confirmation email — waiting for DNS verification of notify.xxxsoundxxx.com (NS ns3.lovable.cloud, ns4.lovable.cloud)
-- [ ] After publishing: propose revoking browser access to the old `join_presale_queue` function (needs owner approval)
+- [x] Fix published Worker startup and verify the published PRE ORDER endpoint without creating entries
+- [x] Owner added HOSTINGER_MAIL_TOKEN through protected Secrets
+- [x] Confirm database uniqueness and atomic single-confirmation reservation; test repeated email, case/space variants and concurrent requests with mocks
+- [x] Owner approved the current PRE ORDER publication; 57 tests and build checks passed
+- [ ] Real Hostinger delivery remains unverified; GET /api/v1/me returned 403, cause unconfirmed. No real test sends without permission.
+- [ ] Manual unsubscribe handling remains an owner operation when requests arrive at info@xxxsoundxxx.com
