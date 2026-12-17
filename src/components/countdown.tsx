@@ -30,7 +30,7 @@ export function Countdown({ target, large = false }: { target: string; large?: b
   ];
   return (
     <div>
-      <p className={`font-mono font-bold uppercase tracking-[0.25em] text-accent ${large ? "text-sm sm:text-lg" : "text-[10px]"}`}>
+      <p className={`font-mono font-bold uppercase tracking-[0.25em] text-accent ${large ? "text-xl sm:text-2xl" : "text-[10px]"}`}>
         STAY TUNED
       </p>
       <div role="timer" className={`mt-2 flex ${large ? "gap-4 sm:gap-7" : "gap-4"}`}>
