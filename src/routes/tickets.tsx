@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { artists, showsByArtist, type ArtistId } from "@/data/shows";
+import { showsByArtist, ticketArtists, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
 import { Countdown } from "@/components/countdown";
 import { QueueButton } from "@/components/queue-button";
 
-const artistIds = artists.map((a) => a.id);
+const artistIds = ticketArtists.map((a) => a.id);
 
 export const Route = createFileRoute("/tickets")({
   validateSearch: (search: Record<string, unknown>): { artist?: ArtistId } => {
@@ -13,16 +13,16 @@ export const Route = createFileRoute("/tickets")({
   },
   head: () => ({
     meta: [
-      { title: "Билеты: Rocket и Lildrughill, INSTASAMKA, The Limba — xXx Sound" },
+      { title: "Билеты: Rocket и Lildrughill, INSTASAMKA — xXx Sound" },
       {
         name: "description",
         content:
-          "Rocket и Lildrughill — тур в апреле 2027: Кёльн, Франкфурт, Прага, Варшава, Братислава, Белград. Билеты на INSTASAMKA World Tour 2027 (Тбилиси, Батуми, Ереван, Барселона, Франкфурт, Амстердам, Кёльн, Вена, Прага, Варшава, Берлин, Будапешт, Кишинёв) и The Limba в апреле 2027.",
+          "Rocket и Lildrughill — тур в апреле 2027: Кёльн, Франкфурт, Прага, Варшава, Братислава, Белград. Билеты на INSTASAMKA World Tour 2027 (Тбилиси, Батуми, Ереван, Барселона, Франкфурт, Амстердам, Кёльн, Вена, Прага, Варшава, Берлин, Будапешт, Кишинёв).",
       },
       { property: "og:title", content: "Билеты на концерты — xXx Sound" },
       {
         property: "og:description",
-        content: "INSTASAMKA — февраль–март 2027, The Limba — 23–28 апреля 2027. Даты, площадки и билеты.",
+        content: "ROCKET × LILDRUGHILL — апрель 2027, INSTASAMKA — февраль–март 2027. Даты, площадки и билеты.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,7 +35,7 @@ function Tickets() {
   const { t } = useI18n();
   const d = useDataText();
   const { artist } = Route.useSearch();
-  const visible = artist ? artists.filter((a) => a.id === artist) : artists;
+  const visible = artist ? ticketArtists.filter((a) => a.id === artist) : ticketArtists;
   const chip =
     "border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors";
 
@@ -53,7 +53,7 @@ function Tickets() {
         >
           {t("tickets.allArtists")}
         </Link>
-        {artists.map((a) => (
+        {ticketArtists.map((a) => (
           <Link
             key={a.id}
             to="/tickets"

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { artistById, posterShowsByArtist, upcoming } from "./shows";
+import { artistById, posterShowsByArtist, ticketArtists, upcoming } from "./shows";
 
 describe("The Limba April reschedule", () => {
   const limba = upcoming.filter((s) => s.artist === "the-limba");
@@ -21,6 +21,12 @@ describe("The Limba April reschedule", () => {
   });
   test("Riga venue is FIRST CLUB", () => {
     assert.equal(limba.find((show) => show.city === "Рига")?.venue, "FIRST CLUB");
+  });
+  test("The Limba is excluded from the tickets list", () => {
+    assert.deepEqual(
+      ticketArtists.map((a) => a.id),
+      ["rocket-lildrughill", "instasamka"],
+    );
   });
 });
 describe("INSTASAMKA World Tour 2027", () => {

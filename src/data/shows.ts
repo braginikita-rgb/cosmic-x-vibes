@@ -1,7 +1,7 @@
 export type ArtistId = "the-limba" | "instasamka" | "rocket-lildrughill";
 
 /** `saleStartsAt` (ISO time): tickets are not on sale yet — the site shows a countdown and a queue instead of buy links. */
-export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?: string }[] = [
+export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?: string; listed?: boolean }[] = [
   {
     id: "rocket-lildrughill",
     name: "ROCKET × LILDRUGHILL",
@@ -10,8 +10,10 @@ export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?:
     saleStartsAt: "2026-12-19T00:00:00+03:00",
   },
   { id: "instasamka", name: "INSTASAMKA", tour: "World Tour 2027" },
-  { id: "the-limba", name: "The Limba", tour: "Eastern EU Tour" },
+  { id: "the-limba", name: "The Limba", tour: "Eastern EU Tour", listed: false },
 ];
+
+export const ticketArtists = artists.filter((a) => a.listed !== false);
 
 export type Show = {
   id: string;
