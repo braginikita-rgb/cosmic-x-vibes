@@ -20,7 +20,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
       <div className="mx-auto max-w-7xl px-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-y border-background/30 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.25em]">
           <span className="bg-accent px-3 py-1 text-accent-foreground">{ru ? "Новый анонс" : "New announcement"}</span>
-          <span>{ru ? "Апрель 2027" : "April 2027"} · {artist.tour}</span>
+          <span>{ru ? "Апрель 2027" : "April 2027"}</span>
         </div>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
@@ -44,11 +44,6 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
             <div className="mt-8 flex justify-center text-center">
               <Countdown target={artist.saleStartsAt} large />
             </div>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-background/75">
-              {ru
-                ? "Шесть концертов в Европе в апреле 2027. Продажи билетов скоро откроются — займите место в очереди заранее."
-                : "Six shows across Europe in April 2027. Ticket sales open soon — take your place in the queue now."}
-            </p>
           </div>
 
           <ul className="divide-y divide-background/20 self-start border-y border-background/20">
