@@ -101,7 +101,7 @@ describe("Rocket & Lildrughill April 2027 tour", () => {
   });
   const shows = upcoming.filter((s) => s.artist === "rocket-lildrughill");
   const expected: [string, string, string][] = [
-    ["Кёльн", "03.04", "Club Bahnhof Ehrenfeld"],
+    ["Кёльн", "03.04", "BOGEN 2"],
     ["Франкфурт", "04.04", "DAS BETT"],
     ["Прага", "08.04", "OX Club"],
     ["Варшава", "11.04", "Proxima"],

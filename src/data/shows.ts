@@ -252,7 +252,7 @@ export const upcoming: Show[] = ([
     artist: "rocket-lildrughill",
     title: "ROCKET × LILDRUGHILL",
     city: "Кёльн",
-    venue: "Club Bahnhof Ehrenfeld",
+    venue: "BOGEN 2",
     address: "",
   },
   {
