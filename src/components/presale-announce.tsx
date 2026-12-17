@@ -51,7 +51,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
                   <p className="text-lg sm:text-xl">{d.city(show.city)}</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-background/60">{show.venue}</p>
                 </div>
-                <QueueButton artist={ARTIST} artistName={artist.name} label="PRE ORDER" small />
+                <QueueButton artist={ARTIST} label="PRE ORDER" small />
               </li>
             ))}
           </ul>

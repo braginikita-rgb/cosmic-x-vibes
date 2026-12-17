@@ -81,7 +81,7 @@ function Tickets() {
             {a.saleStartsAt && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-5 bg-foreground px-5 py-5 text-background">
                 <Countdown target={a.saleStartsAt} />
-                <QueueButton artist={a.id} artistName={a.name} />
+                <QueueButton artist={a.id} />
               </div>
             )}
             <ul>
@@ -105,7 +105,6 @@ function Tickets() {
                 const cta = a.saleStartsAt && !show.ticketUrl ? (
                   <QueueButton
                     artist={a.id}
-                    artistName={a.name}
                     className="col-span-2 w-full sm:col-span-1 sm:w-auto"
                     small
                   />

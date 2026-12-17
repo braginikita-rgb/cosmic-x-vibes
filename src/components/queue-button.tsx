@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   Dialog,
   DialogContent,
@@ -7,72 +8,105 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { supabase } from "@/integrations/supabase/client";
 import type { ArtistId } from "@/data/shows";
 import { useI18n } from "@/lib/i18n";
+import { presaleQueueResponseSchema, type PresaleEmailStatus } from "@/lib/presale-queue";
 
-/** "Buy" button shown before sales open: takes an email and puts the visitor in the presale queue. */
+const CONTACT = "info@xxxsoundxxx.com";
+
+const COPY = {
+  ru: {
+    intro: "Оставь email, чтобы получить номер в очереди и узнать о старте продаж. Запись бесплатна и не бронирует билет.",
+    consent:
+      "Я согласен(на) получить от xXx Sound (GI Invest GmbH) письмо с подтверждением участия и одно уведомление о старте именно этих продаж.",
+    withdraw: "Согласие можно отозвать в любой момент: по ссылке отписки в письме или написав на",
+    privacy: "Политика конфиденциальности",
+    submit: "Встать в очередь",
+    busy: "Записываем…",
+    consentRequired: "Отметь согласие, чтобы встать в очередь.",
+    failed: "Не получилось записать. Проверь email и попробуй ещё раз.",
+    doneTitle: "Заявка принята",
+    numberLabel: "Твой номер в очереди",
+    numberPrefix: "№",
+    emailLabel: "Письмо с подтверждением",
+    email: {
+      sent: (email: string) => `Отправлено на ${email}. Если письма нет, проверь папку «Спам».`,
+      suppressed: () => "Не отправлено: на этот адрес письма отключены (отписка или возврат). Заявка сохранена — запомни номер.",
+      failed: () => "Отправить не удалось. Заявка сохранена — запомни номер.",
+    },
+    note: "Запись в очередь не бронирует билет.",
+  },
+  en: {
+    intro: "Leave your email to get your queue number and hear when sales start. Joining is free and does not reserve a ticket.",
+    consent:
+      "I agree to receive from xXx Sound (GI Invest GmbH) an email confirming my place and one notification about the start of these particular sales.",
+    withdraw: "You can withdraw consent at any time: use the unsubscribe link in the email or write to",
+    privacy: "Privacy Policy",
+    submit: "Join the queue",
+    busy: "Joining…",
+    consentRequired: "Tick the consent box to join the queue.",
+    failed: "Could not add you. Check the email and try again.",
+    doneTitle: "Request received",
+    numberLabel: "Your queue number",
+    numberPrefix: "No.",
+    emailLabel: "Confirmation email",
+    email: {
+      sent: (email: string) => `Sent to ${email}. If it is not there, check your spam folder.`,
+      suppressed: () => "Not sent: emails to this address are switched off (unsubscribed or bounced). Your request is saved — keep your number.",
+      failed: () => "Could not be sent. Your request is saved — keep your number.",
+    },
+    note: "Joining the queue does not reserve a ticket.",
+  },
+} as const;
+
+/** Button shown before sales open: takes an email with consent and puts the visitor in the presale queue. */
 export function QueueButton({
   artist,
-  artistName,
   className = "",
   small = false,
   label,
 }: {
   artist: ArtistId;
-  artistName: string;
   className?: string;
   small?: boolean;
   label?: string;
 }) {
   const { lang } = useI18n();
   const ru = lang === "ru";
+  const t = COPY[ru ? "ru" : "en"];
+  const consentHelpId = useId();
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
-  const [position, setPosition] = useState<number | null>(null);
-  const [confirmationSent, setConfirmationSent] = useState(false);
+  const [error, setError] = useState<"consent" | "failed" | null>(null);
+  const [result, setResult] = useState<{ position: number; email: PresaleEmailStatus } | null>(null);
 
   async function join(event: FormEvent) {
     event.preventDefault();
+    if (!consent) {
+      setError("consent");
+      return;
+    }
     setBusy(true);
-    setError(false);
+    setError(null);
 
     try {
+      // The static copy on the site's own domain has no server, so it posts to the published Lovable address.
       const hostname = window.location.hostname;
-      const sameServer = hostname === "localhost" || hostname.endsWith(".lovable.app");
+      const sameServer =
+        hostname === "localhost" || hostname.endsWith(".lovable.app") || hostname.endsWith(".lovableproject.com");
       const endpoint = sameServer
         ? "/api/presale-queue"
         : "https://cosmic-x-vibes.lovable.app/api/presale-queue";
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ artist, email, lang }),
+        body: JSON.stringify({ artist, email, lang, consent: true }),
       });
       if (!response.ok) throw new Error("Queue request failed");
-      const result: unknown = await response.json();
-      if (
-        typeof result !== "object" ||
-        result === null ||
-        !("position" in result) ||
-        typeof result.position !== "number"
-      ) {
-        throw new Error("Invalid queue response");
-      }
-      setPosition(result.position);
-      setConfirmationSent("emailSent" in result && result.emailSent === true);
+      setResult(presaleQueueResponseSchema.parse(await response.json()));
     } catch {
-      // The externally hosted static copy keeps working even if its email service is unreachable.
-      const { data, error: failed } = await supabase.rpc("join_presale_queue", {
-        p_artist: artist,
-        p_email: email,
-        p_lang: lang,
-      });
-      if (failed || typeof data !== "number") setError(true);
-      else {
-        setPosition(data);
-        setConfirmationSent(false);
-      }
+      setError("failed");
     } finally {
       setBusy(false);
     }
@@ -90,18 +124,14 @@ export function QueueButton({
           {label ?? (small ? (ru ? "Купить" : "Buy") : ru ? "Купить билеты" : "Buy tickets")}
         </button>
       </DialogTrigger>
-      <DialogContent className="rounded-none">
-        {position === null ? (
+      <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-background/25 bg-stage p-6 text-background sm:rounded-none">
+        {result === null ? (
           <>
-            <DialogHeader>
-              <DialogTitle className="text-2xl">{ru ? "Очередь за билетами" : "Ticket queue"}</DialogTitle>
-              <DialogDescription>
-                {ru
-                  ? `Продажи ${artistName} ещё не открыты. Оставьте email — мы займём вам место в очереди и напишем, когда билеты появятся.`
-                  : `${artistName} tickets are not on sale yet. Leave your email to take a place in the queue — we will write when tickets are out.`}
-              </DialogDescription>
+            <DialogHeader className="text-left">
+              <DialogTitle className="font-mono text-xl font-bold uppercase tracking-[0.2em]">PRE ORDER</DialogTitle>
+              <DialogDescription className="pt-2 text-sm leading-6 text-background/80">{t.intro}</DialogDescription>
             </DialogHeader>
-            <form onSubmit={join} className="mt-2 grid gap-3">
+            <form onSubmit={join} className="mt-5 grid gap-4">
               <label className="grid gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em]">
                 Email
                 <input
@@ -112,12 +142,42 @@ export function QueueButton({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="border border-foreground bg-background px-4 py-3 font-sans text-base font-normal normal-case tracking-normal outline-hidden focus:border-accent"
+                  className="border border-background/50 bg-transparent px-4 py-3 font-sans text-base font-normal normal-case tracking-normal text-background outline-hidden placeholder:text-background/40 focus:border-accent"
                 />
               </label>
+              <label className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 text-sm leading-5">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => {
+                    setConsent(e.target.checked);
+                    if (e.target.checked && error === "consent") setError(null);
+                  }}
+                  aria-describedby={consentHelpId}
+                  className="mt-0.5 size-5 shrink-0 accent-accent"
+                />
+                <span>{t.consent}</span>
+              </label>
+              <p id={consentHelpId} className="text-xs leading-5 text-background/70">
+                {t.withdraw}{" "}
+                <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 hover:text-background">
+                  {CONTACT}
+                </a>
+                .{" "}
+                <Link
+                  to="/privacy-policy"
+                  target="_blank"
+                  rel="noopener"
+                  className="underline underline-offset-2 hover:text-background"
+                >
+                  {t.privacy}
+                </Link>
+              </p>
               {error && (
-                <p role="alert" className="text-sm text-accent">
-                  {ru ? "Не получилось записать. Проверьте email и попробуйте ещё раз." : "Could not add you. Check the email and try again."}
+                <p role="alert" className="text-sm text-background">
+                  <span aria-hidden="true" className="mr-2 font-bold text-accent">!</span>
+                  {error === "consent" ? t.consentRequired : t.failed}
                 </p>
               )}
               <button
@@ -125,26 +185,29 @@ export function QueueButton({
                 disabled={busy}
                 className="bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.28em] text-accent-foreground disabled:opacity-60"
               >
-                {busy ? (ru ? "Записываем…" : "Joining…") : ru ? "Встать в очередь" : "Join the queue"}
+                {busy ? t.busy : t.submit}
               </button>
             </form>
           </>
         ) : (
-          <div className="py-4 text-center">
+          <div className="text-center">
             <DialogHeader>
-              <DialogTitle className="text-center text-2xl">{ru ? "Вы в очереди" : "You are in the queue"}</DialogTitle>
-              <DialogDescription className="text-center">{ru ? "Ваш номер" : "Your number"}</DialogDescription>
+              <DialogTitle className="text-center font-mono text-xl font-bold uppercase tracking-[0.2em]">
+                {t.doneTitle}
+              </DialogTitle>
+              <DialogDescription className="pt-3 text-center font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-background/80">
+                {t.numberLabel}
+              </DialogDescription>
             </DialogHeader>
-            <p data-testid="queue-position" className="mt-4 font-display text-7xl text-accent">{position}</p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              {confirmationSent
-                ? ru
-                  ? `Письмо с вашим номером отправлено на ${email}. Мы также напишем, когда откроются продажи ${artistName}.`
-                  : `A confirmation with your number has been sent to ${email}. We will also write when ${artistName} tickets go on sale.`
-                : ru
-                  ? `Сохраните ваш номер. Мы напишем на ${email}, когда откроются продажи ${artistName}.`
-                  : `Save your number. We will email ${email} when ${artistName} tickets go on sale.`}
+            <p className="mt-3 font-display text-6xl text-accent">
+              <span className="sr-only">{t.numberPrefix} </span>
+              <span data-testid="queue-position">{result.position}</span>
             </p>
+            <div role="status" data-testid="queue-email-status" data-status={result.email} className="mt-6 border-t border-background/25 pt-4 text-left">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-background/70">{t.emailLabel}</p>
+              <p className="mt-2 text-sm leading-6">{t.email[result.email](email)}</p>
+            </div>
+            <p className="mt-4 text-left text-xs text-background/70">{t.note}</p>
           </div>
         )}
       </DialogContent>

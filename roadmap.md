@@ -21,4 +21,8 @@
 - [x] Set Rocket × Lildrughill sale countdown to December 19 and verify
 - [x] Confirm exact sale time: December 19, 00:00 Moscow time
 - [x] Verify countdown timezone conversion
-- [ ] Send queue confirmation email with assigned number after signup — template and signup trigger ready; waiting for DNS verification of the sender domain
+- [x] PRE ORDER window with consent checkbox, server-side consent check, teaser confirmation email, Privacy Policy section 5
+- [ ] Apply `sql/presale_queue_consent.sql` (consent timestamp + version, server-only signup function) — waiting for the owner's approval; PRE ORDER signups fail in preview until then
+- [ ] Publish — waiting for the owner's explicit command; afterwards rebuild and upload the static copy to Hostinger
+- [ ] First real confirmation email — waiting for DNS verification of notify.xxxsoundxxx.com (NS ns3.lovable.cloud, ns4.lovable.cloud)
+- [ ] After publishing: propose revoking browser access to the old `join_presale_queue` function (needs owner approval)
