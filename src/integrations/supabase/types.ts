@@ -17,6 +17,8 @@ export type Database = {
       presale_queue: {
         Row: {
           artist: string
+          consent_at: string | null
+          consent_version: string | null
           created_at: string
           email: string
           id: number
@@ -25,6 +27,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           artist: string
+          consent_at?: string | null
+          consent_version?: string | null
           created_at?: string
           email: string
           id?: never
@@ -32,6 +36,8 @@ export type Database = {
         }
         Update: {
           artist?: string
+          consent_at?: string | null
+          consent_version?: string | null
           created_at?: string
           email?: string
           id?: never
@@ -47,6 +53,18 @@ export type Database = {
       join_presale_queue: {
         Args: { p_artist: string; p_email: string; p_lang?: string }
         Returns: number
+      }
+      join_presale_queue_consented: {
+        Args: {
+          p_artist: string
+          p_consent_version: string
+          p_email: string
+          p_lang: string
+        }
+        Returns: {
+          entry_id: number
+          queue_position: number
+        }[]
       }
     }
     Enums: {

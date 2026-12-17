@@ -22,7 +22,9 @@
 - [x] Confirm exact sale time: December 19, 00:00 Moscow time
 - [x] Verify countdown timezone conversion
 - [x] PRE ORDER window with consent checkbox, server-side consent check, teaser confirmation email, Privacy Policy section 5
-- [ ] Apply `sql/presale_queue_consent.sql` (consent timestamp + version, server-only signup function) — waiting for the owner's approval; PRE ORDER signups fail in preview until then
+- [x] Consent migration applied as `drizzle/migrations/0001_presale_queue_consent.sql`; server-only function verified with the service key
+- [ ] Published site cosmic-x-vibes.lovable.app answers 500 on every page and on `/api/presale-queue` (seen 17 Dec 2026) — needs a publish, held until the owner says so
+- [ ] xxxsoundxxx.com answers `/api/presale-queue` with the site HTML (no live API there) — PRE ORDER there depends on the published Lovable URL
 - [ ] Publish — waiting for the owner's explicit command; afterwards rebuild and upload the static copy to Hostinger
 - [ ] First real confirmation email — waiting for DNS verification of notify.xxxsoundxxx.com (NS ns3.lovable.cloud, ns4.lovable.cloud)
 - [ ] After publishing: propose revoking browser access to the old `join_presale_queue` function (needs owner approval)
