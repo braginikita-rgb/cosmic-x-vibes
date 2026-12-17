@@ -81,7 +81,7 @@ function InstasamkaPost() {
             sizes="(max-width: 1024px) 100vw, 45vw"
             alt="INSTASAMKA — World Tour 2027"
             width={768}
-            height={1024}
+            height={800}
             fetchPriority="high"
             decoding="async"
             className="h-auto w-full"

@@ -13,7 +13,7 @@ export function ArtistPoster({ artist = "the-limba", id = "tour" }: { artist?: A
       ? {
           src: "/media/instasamka-2027.webp",
           small: "/media/instasamka-2027-400.webp",
-          height: 1024,
+          height: 800,
           alt: "INSTASAMKA — World Tour 2027",
           season: lang === "ru" ? "Февраль — март 2027" : "February — March 2027",
           title: "INSTASAMKA",
