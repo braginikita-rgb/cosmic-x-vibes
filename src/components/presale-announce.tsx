@@ -44,7 +44,6 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
             <div className="mt-8 flex justify-center text-center">
               <Countdown target={artist.saleStartsAt} large />
             </div>
-            <QueueButton artist={ARTIST} artistName={artist.name} className="mt-8" />
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-background/75">
               {ru
                 ? "Шесть концертов в Европе в апреле 2027. Продажи билетов скоро откроются — займите место в очереди заранее."
