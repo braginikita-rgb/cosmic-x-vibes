@@ -44,10 +44,10 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
           </div>
 
           <p className="mt-8 font-mono text-sm font-bold uppercase tracking-[0.3em] text-accent">APRIL 2027</p>
-          <ul className="mx-auto mt-8 grid max-w-3xl gap-x-10 gap-y-8 sm:grid-cols-2">
+          <ul className="mx-auto mt-8 grid max-w-2xl gap-y-6">
             {shows.map((show) => (
-              <li key={show.id} className="flex min-w-0 flex-col items-center gap-3">
-                <div>
+              <li key={show.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-left">
+                <div className="min-w-0">
                   <p className="text-lg sm:text-xl">{d.city(show.city)}</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-background/60">{show.venue}</p>
                 </div>
