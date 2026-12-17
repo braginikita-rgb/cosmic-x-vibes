@@ -60,12 +60,11 @@ export function ArtistPoster({ artist = "the-limba", id = "tour" }: { artist?: A
           </figure>
 
           <div>
-            <h2 className="font-mono text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">
-              <span className="block text-accent">{config.title}</span>
-              {t("poster.title")}
+            <h2 className="sr-only">
+              {config.title} — {t("poster.title")}
             </h2>
 
-            <ul className="mt-10 divide-y divide-background/20 border-y border-background/20">
+            <ul className="divide-y divide-background/20 border-y border-background/20">
               {upcoming.map((show) => {
                 const item = (
                   <>
