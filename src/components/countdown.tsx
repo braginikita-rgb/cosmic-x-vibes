@@ -31,7 +31,7 @@ export function Countdown({ target, large = false }: { target: string; large?: b
   return (
     <div>
       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
-        {ru ? "До старта продаж" : "Tickets on sale in"}
+        STAY TUNED
       </p>
       <div role="timer" className={`mt-2 flex ${large ? "gap-4 sm:gap-7" : "gap-4"}`}>
         {units.map(([value, label]) => (
