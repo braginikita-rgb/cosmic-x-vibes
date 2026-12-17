@@ -11,6 +11,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { presaleUnsubscribeMailto } from "../presale-queue";
 import type { TemplateEntry } from "./registry";
 
 interface Props {
@@ -32,7 +33,8 @@ const COPY = {
     numberPrefix: "№",
     hint: "Первая подсказка уже была на цепи. Три буквы. Когда на таймере останутся одни нули, всё станет ясно. Жди письма о старте продаж.",
     note: "Запись в очередь не бронирует билет. Оплата не списывалась.",
-    withdraw: "Чтобы отозвать согласие или выйти из очереди, напиши на",
+    withdraw: "Чтобы отписаться, отозвать согласие или выйти из очереди, напиши нам письмо с темой «PRE ORDER: отписка» на",
+    manual: "Запросы обрабатываем вручную.",
     privacy: "Политика конфиденциальности",
   },
   en: {
@@ -44,13 +46,15 @@ const COPY = {
     numberPrefix: "No.",
     hint: "The first hint was already on the chain. Three letters. When the timer shows nothing but zeros, everything will become clear. Watch for the email about the start of sales.",
     note: "Joining the queue does not reserve a ticket. No payment has been taken.",
-    withdraw: "To withdraw your consent or leave the queue, write to",
+    withdraw: "To unsubscribe, withdraw your consent or leave the queue, email us with the subject “PRE ORDER: unsubscribe” at",
+    manual: "We handle these requests by hand.",
     privacy: "Privacy Policy",
   },
 } as const;
 
 const QueueConfirmationEmail = ({ lang = "ru", position = 101 }: Props) => {
-  const t = COPY[lang === "en" ? "en" : "ru"];
+  const locale = lang === "en" ? "en" : "ru";
+  const t = COPY[locale];
 
   return (
     <Html lang={lang === "en" ? "en" : "ru"} dir="ltr">
@@ -72,10 +76,10 @@ const QueueConfirmationEmail = ({ lang = "ru", position = 101 }: Props) => {
           <Text style={small}>{t.note}</Text>
           <Text style={small}>
             {t.withdraw}{" "}
-            <Link href={`mailto:${CONTACT}`} style={link}>
+            <Link href={presaleUnsubscribeMailto(locale)} style={link}>
               {CONTACT}
             </Link>
-            .{" "}
+            . {t.manual}{" "}
             <Link href={PRIVACY_URL} style={link}>
               {t.privacy}
             </Link>

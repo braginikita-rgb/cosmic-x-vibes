@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import type { ArtistId } from "@/data/shows";
 import { useI18n } from "@/lib/i18n";
-import { presaleQueueResponseSchema, type PresaleEmailStatus } from "@/lib/presale-queue";
+import { presaleQueueResponseSchema, presaleUnsubscribeMailto, type PresaleEmailStatus } from "@/lib/presale-queue";
 
 const CONTACT = "info@xxxsoundxxx.com";
 
@@ -19,7 +19,8 @@ const COPY = {
     intro: "Оставь email, чтобы получить номер в очереди и узнать о старте продаж. Запись бесплатна и не бронирует билет.",
     consent:
       "Я согласен(на) получить от xXx Sound (GI Invest GmbH) письмо с подтверждением участия и одно уведомление о старте именно этих продаж.",
-    withdraw: "Согласие можно отозвать в любой момент: по ссылке отписки в письме или написав на",
+    withdraw: "Согласие можно отозвать в любой момент: напиши письмо с темой «PRE ORDER: отписка» на",
+    manual: "Запросы обрабатываем вручную.",
     privacy: "Политика конфиденциальности",
     submit: "Встать в очередь",
     busy: "Записываем…",
@@ -31,8 +32,8 @@ const COPY = {
     emailLabel: "Письмо с подтверждением",
     email: {
       sent: (email: string) => `Отправлено на ${email}. Если письма нет, проверь папку «Спам».`,
-      suppressed: () => "Не отправлено: на этот адрес письма отключены (отписка или возврат). Заявка сохранена — запомни номер.",
-      failed: () => "Отправить не удалось. Заявка сохранена — запомни номер.",
+      suppressed: () => "Не отправлено: для этого адреса письма отключены по запросу об отписке. Заявка сохранена — запомни номер.",
+      failed: () => "Отправка не подтверждена: письмо могло не уйти. Заявка сохранена — запомни номер.",
     },
     note: "Запись в очередь не бронирует билет.",
   },
@@ -40,7 +41,8 @@ const COPY = {
     intro: "Leave your email to get your queue number and hear when sales start. Joining is free and does not reserve a ticket.",
     consent:
       "I agree to receive from xXx Sound (GI Invest GmbH) an email confirming my place and one notification about the start of these particular sales.",
-    withdraw: "You can withdraw consent at any time: use the unsubscribe link in the email or write to",
+    withdraw: "You can withdraw consent at any time: email us with the subject “PRE ORDER: unsubscribe” at",
+    manual: "We handle these requests by hand.",
     privacy: "Privacy Policy",
     submit: "Join the queue",
     busy: "Joining…",
@@ -52,8 +54,8 @@ const COPY = {
     emailLabel: "Confirmation email",
     email: {
       sent: (email: string) => `Sent to ${email}. If it is not there, check your spam folder.`,
-      suppressed: () => "Not sent: emails to this address are switched off (unsubscribed or bounced). Your request is saved — keep your number.",
-      failed: () => "Could not be sent. Your request is saved — keep your number.",
+      suppressed: () => "Not sent: emails to this address were switched off after an unsubscribe request. Your request is saved — keep your number.",
+      failed: () => "Sending is not confirmed: the email may not have left. Your request is saved — keep your number.",
     },
     note: "Joining the queue does not reserve a ticket.",
   },
@@ -161,10 +163,10 @@ export function QueueButton({
               </label>
               <p id={consentHelpId} className="text-xs leading-5 text-background/70">
                 {t.withdraw}{" "}
-                <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 hover:text-background">
+                <a href={presaleUnsubscribeMailto(ru ? "ru" : "en")} className="underline underline-offset-2 hover:text-background">
                   {CONTACT}
                 </a>
-                .{" "}
+                . {t.manual}{" "}
                 <Link
                   to="/privacy-policy"
                   target="_blank"

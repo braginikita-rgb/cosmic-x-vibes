@@ -10,6 +10,14 @@ export const presaleQueueSchema = z.object({
   consent: z.literal(true),
 });
 
+const PRESALE_CONTACT = "info@xxxsoundxxx.com";
+
+/** Opens a ready email asking to stop PRE ORDER emails; the request is handled by a person, not automatically. */
+export function presaleUnsubscribeMailto(lang: "ru" | "en"): string {
+  const subject = lang === "ru" ? "PRE ORDER: отписка" : "PRE ORDER: unsubscribe";
+  return `mailto:${PRESALE_CONTACT}?subject=${encodeURIComponent(subject)}`;
+}
+
 export type PresaleQueueInput = z.infer<typeof presaleQueueSchema>;
 
 /** How the confirmation email went; the signup itself is already saved whichever it is. */

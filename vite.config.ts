@@ -25,7 +25,15 @@ export default defineConfig(({ command, mode }) => {
         { find: /^entities$/, replacement: path.resolve(__dirname, "node_modules/entities") },
       ],
     },
-    ssr: command === "build" ? { noExternal: true } : {},
+    // The published server has no Node module loader: packages must resolve to their Worker builds,
+    // otherwise the bundle calls createRequire at start-up and every request answers 500.
+    ssr:
+      command === "build"
+        ? {
+            noExternal: true,
+            resolve: { conditions: ["workerd", "edge-light", "module", "node", "production"] },
+          }
+        : {},
     server: {
       host: "::",
       port: 8080,

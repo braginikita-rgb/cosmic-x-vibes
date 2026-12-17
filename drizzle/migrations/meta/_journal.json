@@ -15,6 +15,13 @@
       "when": 1797533683866,
       "tag": "0001_presale_queue_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797534046070,
+      "tag": "0002_presale_confirmation_sends",
+      "breakpoints": true
     }
   ]
 }

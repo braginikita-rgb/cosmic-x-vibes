@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      presale_confirmation_sends: {
+        Row: {
+          accepted_at: string | null
+          attempts: number
+          entry_id: number
+          last_error_code: string | null
+          next_attempt_at: string | null
+          reserved_at: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          attempts?: number
+          entry_id: number
+          last_error_code?: string | null
+          next_attempt_at?: string | null
+          reserved_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          attempts?: number
+          entry_id?: number
+          last_error_code?: string | null
+          next_attempt_at?: string | null
+          reserved_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_confirmation_sends_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: true
+            referencedRelation: "presale_queue"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       presale_queue: {
         Row: {
           artist: string
@@ -23,6 +65,7 @@ export type Database = {
           email: string
           id: number
           lang: string
+          unsubscribed_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -33,6 +76,7 @@ export type Database = {
           email: string
           id?: never
           lang?: string
+          unsubscribed_at?: string | null
         }
         Update: {
           artist?: string
@@ -42,6 +86,7 @@ export type Database = {
           email?: string
           id?: never
           lang?: string
+          unsubscribed_at?: string | null
         }
         Relationships: []
       }
@@ -50,6 +95,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_presale_confirmation: {
+        Args: {
+          p_entry_id: number
+          p_error_code: string
+          p_outcome: string
+          p_retry_after_seconds: number
+        }
+        Returns: boolean
+      }
       join_presale_queue: {
         Args: { p_artist: string; p_email: string; p_lang?: string }
         Returns: number
@@ -65,6 +119,10 @@ export type Database = {
           entry_id: number
           queue_position: number
         }[]
+      }
+      reserve_presale_confirmation: {
+        Args: { p_entry_id: number }
+        Returns: string
       }
     }
     Enums: {
