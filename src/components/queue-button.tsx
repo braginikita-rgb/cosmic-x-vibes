@@ -29,19 +29,51 @@ export function QueueButton({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [position, setPosition] = useState<number | null>(null);
+  const [confirmationSent, setConfirmationSent] = useState(false);
 
   async function join(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(false);
-    const { data, error: failed } = await supabase.rpc("join_presale_queue", {
-      p_artist: artist,
-      p_email: email,
-      p_lang: lang,
-    });
-    setBusy(false);
-    if (failed || typeof data !== "number") setError(true);
-    else setPosition(data);
+
+    try {
+      const hostname = window.location.hostname;
+      const sameServer = hostname === "localhost" || hostname.endsWith(".lovable.app");
+      const endpoint = sameServer
+        ? "/api/presale-queue"
+        : "https://cosmic-x-vibes.lovable.app/api/presale-queue";
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ artist, email, lang }),
+      });
+      if (!response.ok) throw new Error("Queue request failed");
+      const result: unknown = await response.json();
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        !("position" in result) ||
+        typeof result.position !== "number"
+      ) {
+        throw new Error("Invalid queue response");
+      }
+      setPosition(result.position);
+      setConfirmationSent("emailSent" in result && result.emailSent === true);
+    } catch {
+      // The externally hosted static copy keeps working even if its email service is unreachable.
+      const { data, error: failed } = await supabase.rpc("join_presale_queue", {
+        p_artist: artist,
+        p_email: email,
+        p_lang: lang,
+      });
+      if (failed || typeof data !== "number") setError(true);
+      else {
+        setPosition(data);
+        setConfirmationSent(false);
+      }
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -103,9 +135,13 @@ export function QueueButton({
             </DialogHeader>
             <p data-testid="queue-position" className="mt-4 font-display text-7xl text-accent">{position}</p>
             <p className="mt-4 text-sm text-muted-foreground">
-              {ru
-                ? `Мы напишем на ${email}, когда откроются продажи ${artistName}.`
-                : `We will email ${email} when ${artistName} tickets go on sale.`}
+              {confirmationSent
+                ? ru
+                  ? `Письмо с вашим номером отправлено на ${email}. Мы также напишем, когда откроются продажи ${artistName}.`
+                  : `A confirmation with your number has been sent to ${email}. We will also write when ${artistName} tickets go on sale.`
+                : ru
+                  ? `Сохраните ваш номер. Мы напишем на ${email}, когда откроются продажи ${artistName}.`
+                  : `Save your number. We will email ${email} when ${artistName} tickets go on sale.`}
             </p>
           </div>
         )}
