@@ -147,7 +147,7 @@ export const upcoming: Show[] = ([
     artist: "instasamka",
     title: "INSTASAMKA",
     city: "Вена",
-    venue: "Szene Wien",
+    venue: "DAM DAM",
     address: "Hauffgasse 26, 1110 Vienna, Austria",
     ticketUrl: "https://music.sphere.art/music/concerts/instasamka-2027-frankfurt-copy-84037d",
   },

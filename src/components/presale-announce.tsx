@@ -16,7 +16,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
   const Title = news ? "h1" : "h2";
 
   return (
-    <section id="rocket-lildrughill" className="scroll-mt-28 bg-foreground py-20 text-background sm:py-28">
+    <section id="rocket-lildrughill" className="scroll-mt-28 bg-stage py-20 text-background sm:py-28">
       <div className="mx-auto max-w-7xl px-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-y border-background/30 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.25em]">
           <span className="bg-accent px-3 py-1 text-accent-foreground">{ru ? "Новый анонс" : "New announcement"}</span>
@@ -25,19 +25,32 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <Title className="text-[2rem] leading-[0.95] sm:text-6xl">
-              ROCKET
-              <span className="block whitespace-nowrap text-accent">× LILDRUGHILL</span>
-            </Title>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/75">
+            <Title className="sr-only">{artist.name}</Title>
+            <video
+              aria-label={ru ? "Цепочка SSG с бриллиантами" : "SSG diamond chain"}
+              autoPlay={news}
+              controls={!news}
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster="/media/ssg-diamonds-poster.webp"
+              width={1280}
+              height={720}
+              className="aspect-video w-full border border-background/20 bg-stage object-contain"
+            >
+              <source media="(max-width: 640px)" src="/media/ssg-diamonds-854.mp4" type="video/mp4" />
+              <source src="/media/ssg-diamonds-1280.mp4" type="video/mp4" />
+            </video>
+            <div className="mt-8">
+              <Countdown target={artist.saleStartsAt} large />
+            </div>
+            <QueueButton artist={ARTIST} artistName={artist.name} className="mt-8" />
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-background/75">
               {ru
                 ? "Шесть концертов в Европе в апреле 2027. Продажи билетов скоро откроются — займите место в очереди заранее."
                 : "Six shows across Europe in April 2027. Ticket sales open soon — take your place in the queue now."}
             </p>
-            <div className="mt-10">
-              <Countdown target={artist.saleStartsAt} large />
-            </div>
-            <QueueButton artist={ARTIST} artistName={artist.name} className="mt-10" />
           </div>
 
           <ul className="divide-y divide-background/20 self-start border-y border-background/20">

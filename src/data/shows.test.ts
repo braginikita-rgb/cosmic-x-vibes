@@ -31,6 +31,11 @@ describe("INSTASAMKA World Tour 2027", () => {
     assert.equal(s?.date, "24.02");
     assert.equal(s?.venue, "Mtatsminda Hall");
   });
+  test("Vienna is Mar 7 at DAM DAM", () => {
+    const s = insta.find((x) => x.city === "Вена");
+    assert.equal(s?.date, "07.03");
+    assert.equal(s?.venue, "DAM DAM");
+  });
   test("Budapest is Mar 18 at Dürer Kert", () => {
     assert.equal(insta.find((x) => x.city === "Будапешт")?.date, "18.03");
   });
