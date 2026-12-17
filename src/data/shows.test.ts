@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { artistById, upcoming } from "./shows";
+import { artistById, posterShowsByArtist, upcoming } from "./shows";
 
 describe("The Limba April reschedule", () => {
   const limba = upcoming.filter((s) => s.artist === "the-limba");
@@ -73,6 +73,13 @@ describe("INSTASAMKA World Tour 2027", () => {
     for (const city of ["Амстердам", "Кёльн", "Прага", "Варшава", "Берлин", "Кишинев"]) {
       assert.equal(insta.find((x) => x.city === city)?.ticketUrl, "https://www.impreza.events/instasamka");
     }
+  });
+  test("announcement shows only the seven cities from the poster", () => {
+    const poster = posterShowsByArtist("instasamka");
+    assert.deepEqual(
+      poster.map((s) => s.city),
+      ["Тбилиси", "Батуми", "Ереван", "Барселона", "Франкфурт", "Вена", "Будапешт"],
+    );
   });
   test("shows are sorted chronologically across months", () => {
     assert.equal(upcoming[0]?.city, "Тбилиси");

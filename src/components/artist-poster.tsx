@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { showsByArtist, type ArtistId } from "@/data/shows";
+import { posterShowsByArtist, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
 type PosterConfig = { src: string; small: string; height: number; alt: string; season: string; title: string };
 
 export function ArtistPoster({ artist = "the-limba", id = "tour" }: { artist?: ArtistId; id?: string }) {
   const { t, lang } = useI18n();
   const d = useDataText();
-  const upcoming = showsByArtist(artist);
+  const upcoming = posterShowsByArtist(artist);
   const config: PosterConfig =
     artist === "instasamka"
       ? {

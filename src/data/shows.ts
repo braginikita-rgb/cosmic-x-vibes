@@ -24,6 +24,7 @@ export type Show = {
   venue: string;
   address: string;
   ticketUrl?: string;
+  onPoster?: boolean;
 };
 
 export const upcoming: Show[] = ([
@@ -174,6 +175,7 @@ export const upcoming: Show[] = ([
     venue: "Club Panama",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "13",
@@ -186,6 +188,7 @@ export const upcoming: Show[] = ([
     venue: "BOGEN 2",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "14",
@@ -198,6 +201,7 @@ export const upcoming: Show[] = ([
     venue: "OX Club",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "15",
@@ -210,6 +214,7 @@ export const upcoming: Show[] = ([
     venue: "Oczki Club",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "16",
@@ -222,6 +227,7 @@ export const upcoming: Show[] = ([
     venue: "Säälchen",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "17",
@@ -234,6 +240,7 @@ export const upcoming: Show[] = ([
     venue: "Skal Club",
     address: "",
     ticketUrl: "https://www.impreza.events/instasamka",
+    onPoster: false,
   },
   {
     id: "18",
@@ -309,5 +316,8 @@ function sortKey(show: Show) {
 }
 
 export const showsByArtist = (artist: ArtistId) => upcoming.filter((show) => show.artist === artist);
+
+export const posterShowsByArtist = (artist: ArtistId) =>
+  upcoming.filter((show) => show.artist === artist && show.onPoster !== false);
 
 export const artistById = (id: ArtistId) => artists.find((a) => a.id === id);

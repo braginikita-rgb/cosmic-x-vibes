@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useDataText, useI18n } from "@/lib/i18n";
-import { showsByArtist } from "@/data/shows";
+import { posterShowsByArtist } from "@/data/shows";
 import { PresaleAnnounce } from "@/components/presale-announce";
 
 export const Route = createFileRoute("/blog")({
@@ -34,7 +34,7 @@ const insta = {
     section: "Новости",
     date: "4 ноября 2026",
     headline: "World Tour 2027",
-    lead: "INSTASAMKA отправляется в мировой тур! Тринадцать городов, февраль — март 2027 года.",
+    lead: "INSTASAMKA отправляется в мировой тур! Семь городов, февраль — март 2027 года.",
     text: "Одна из самых ярких и обсуждаемых артисток представит свою концертную программу. Главные хиты, новые треки, узнаваемая подача и эффектные образы — всё, за что слушатели любят INSTASAMKA. «За деньги да», «Отключаю телефон», «Lipsi Ha» — любимые песни и атмосфера большого сольного концерта.",
     dates: "Даты · Февраль — март 2027",
     read: "Смотреть остальное",
@@ -45,7 +45,7 @@ const insta = {
     section: "News",
     date: "November 4, 2026",
     headline: "World Tour 2027",
-    lead: "INSTASAMKA is heading on a world tour! Thirteen cities, February — March 2027.",
+    lead: "INSTASAMKA is heading on a world tour! Seven cities, February — March 2027.",
     text: "One of the most talked-about artists brings her live show: the biggest hits, new tracks, her signature delivery and striking looks — everything fans love about INSTASAMKA. \"Za dengi da\", \"Otklyuchayu telefon\", \"Lipsi Ha\" — favourite songs and the atmosphere of a big solo concert.",
     dates: "Dates · February — March 2027",
     read: "Read more",
@@ -59,7 +59,7 @@ function InstasamkaPost() {
   const { lang } = useI18n();
   const d = useDataText();
   const copy = insta[lang];
-  const shows = showsByArtist("instasamka");
+  const shows = posterShowsByArtist("instasamka");
 
   return (
     <article className="overflow-hidden bg-background">
