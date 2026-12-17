@@ -41,7 +41,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
               <source media="(max-width: 640px)" src="/media/ssg-diamonds-854.mp4" type="video/mp4" />
               <source src="/media/ssg-diamonds-1280.mp4" type="video/mp4" />
             </video>
-            <div className="mt-8">
+            <div className="mt-8 flex justify-center text-center">
               <Countdown target={artist.saleStartsAt} large />
             </div>
             <QueueButton artist={ARTIST} artistName={artist.name} className="mt-8" />
@@ -54,12 +54,12 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
 
           <ul className="divide-y divide-background/20 self-start border-y border-background/20">
             {shows.map((show) => (
-              <li key={show.id} className="flex items-baseline justify-between gap-4 py-5">
-                <div>
+              <li key={show.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5">
+                <div className="min-w-0">
                   <p className="text-lg sm:text-xl">{d.city(show.city)}</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-background/60">{show.venue}</p>
                 </div>
-                <span className="font-display text-2xl leading-none sm:text-3xl">{show.date}</span>
+                <QueueButton artist={ARTIST} artistName={artist.name} label="PRE ORDER" small />
               </li>
             ))}
           </ul>

@@ -17,11 +17,13 @@ export function QueueButton({
   artistName,
   className = "",
   small = false,
+  label,
 }: {
   artist: ArtistId;
   artistName: string;
   className?: string;
   small?: boolean;
+  label?: string;
 }) {
   const { lang } = useI18n();
   const ru = lang === "ru";
@@ -85,7 +87,7 @@ export function QueueButton({
             small ? "px-5 py-2 text-[10px] tracking-[0.22em]" : "px-8 py-4 text-xs tracking-[0.28em]"
           } ${className}`}
         >
-          {small ? (ru ? "Купить" : "Buy") : ru ? "Купить билеты" : "Buy tickets"}
+          {label ?? (small ? (ru ? "Купить" : "Buy") : ru ? "Купить билеты" : "Buy tickets")}
         </button>
       </DialogTrigger>
       <DialogContent className="rounded-none">
