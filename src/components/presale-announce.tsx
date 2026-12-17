@@ -28,8 +28,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
             <Title className="sr-only">{artist.name}</Title>
             <video
               aria-label={ru ? "Цепочка SSG с бриллиантами" : "SSG diamond chain"}
-              autoPlay={news}
-              controls={!news}
+              autoPlay
               muted
               loop
               playsInline
@@ -37,7 +36,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
               poster="/media/ssg-diamonds-poster.webp"
               width={1280}
               height={720}
-              className="aspect-video w-full border border-background/20 bg-stage object-contain"
+              className="aspect-video w-full bg-stage object-contain"
             >
               <source media="(max-width: 640px)" src="/media/ssg-diamonds-854.mp4" type="video/mp4" />
               <source src="/media/ssg-diamonds-1280.mp4" type="video/mp4" />
