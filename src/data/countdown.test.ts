@@ -4,13 +4,13 @@ import { timeLeft } from "../lib/countdown";
 import { artistById } from "./shows";
 
 describe("ticket sale countdown", () => {
-  test("Rocket sale countdown reaches zero at midnight Moscow time regardless of clock timezone", () => {
+  test("Rocket sale countdown reaches zero December 19 at 18:00 Moscow time regardless of clock timezone", () => {
     const target = artistById("rocket-lildrughill")?.saleStartsAt;
     assert.ok(target);
-    assert.deepEqual(timeLeft(target, new Date("2026-12-18T21:59:59+01:00")), {
+    assert.deepEqual(timeLeft(target, new Date("2026-12-19T15:59:59+01:00")), {
       days: 0, hours: 0, minutes: 0, seconds: 1, done: false,
     });
-    assert.deepEqual(timeLeft(target, new Date("2026-12-18T22:00:00+01:00")), {
+    assert.deepEqual(timeLeft(target, new Date("2026-12-19T16:00:00+01:00")), {
       days: 0, hours: 0, minutes: 0, seconds: 0, done: true,
     });
   });
