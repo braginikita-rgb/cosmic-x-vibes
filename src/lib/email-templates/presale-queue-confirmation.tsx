@@ -52,7 +52,7 @@ const COPY = {
   },
 } as const;
 
-const QueueConfirmationEmail = ({ lang = "ru", position = 101 }: Props) => {
+const QueueConfirmationEmail = ({ lang = "ru", position = 230 }: Props) => {
   const locale = lang === "en" ? "en" : "ru";
   const t = COPY[locale];
 
@@ -95,7 +95,7 @@ export const template = {
   component: QueueConfirmationEmail,
   subject: (data: Record<string, any>) => COPY[data["lang"] === "en" ? "en" : "ru"].subject,
   displayName: "Presale queue confirmation",
-  previewData: { lang: "ru", position: 110 },
+  previewData: { lang: "ru", position: 230 },
 } satisfies TemplateEntry;
 
 const main = {
