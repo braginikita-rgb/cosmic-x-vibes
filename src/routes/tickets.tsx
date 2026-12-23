@@ -13,16 +13,16 @@ export const Route = createFileRoute("/tickets")({
   },
   head: () => ({
     meta: [
-      { title: "Билеты: Rocket и Lildrughill, INSTASAMKA — xXx Sound" },
+      { title: "Билеты и PRE ORDER — xXx Sound" },
       {
         name: "description",
         content:
-          "Rocket и Lildrughill — тур в апреле 2027: Кёльн, Франкфурт, Прага, Варшава, Братислава, Белград. Билеты на INSTASAMKA World Tour 2027 (Тбилиси, Батуми, Ереван, Барселона, Франкфурт, Амстердам, Кёльн, Вена, Прага, Варшава, Берлин, Будапешт, Кишинёв).",
+          "Билеты на концерты и запись PRE ORDER: даты, площадки и старт продаж — xXx Sound.",
       },
       { property: "og:title", content: "Билеты на концерты — xXx Sound" },
       {
         property: "og:description",
-        content: "ROCKET × LILDRUGHILL — апрель 2027, INSTASAMKA — февраль–март 2027. Даты, площадки и билеты.",
+        content: "Анонсы концертов, даты, площадки и запись PRE ORDER — xXx Sound.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,12 +32,14 @@ export const Route = createFileRoute("/tickets")({
 });
 
 function Tickets() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = useDataText();
   const { artist } = Route.useSearch();
   const visible = artist ? ticketArtists.filter((a) => a.id === artist) : ticketArtists;
   const chip =
     "border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors";
+  const artistName = (id: ArtistId, name: string) =>
+    id === "rocket-lildrughill" ? (lang === "ru" ? "Анонс скоро…" : "Coming soon…") : name;
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-20">
@@ -60,7 +62,7 @@ function Tickets() {
             search={{ artist: a.id }}
             className={`${chip} ${artist === a.id ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent hover:text-accent"}`}
           >
-            {a.name} <span className="opacity-60">· {showsByArtist(a.id).length}</span>
+            {artistName(a.id, a.name)} <span className="opacity-60">· {showsByArtist(a.id).length}</span>
           </Link>
         ))}
       </nav>
@@ -72,7 +74,7 @@ function Tickets() {
             <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-foreground pb-4">
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
-                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl">{a.name}</h2>
+                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl">{artistName(a.id, a.name)}</h2>
               </div>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 {shows.length} {t("tickets.dates")}
@@ -95,7 +97,7 @@ function Tickets() {
                       </span>
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.name}</p>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{artistName(a.id, a.name)}</p>
                       <h3 className="mt-1 text-xl">{d.city(show.city)}</h3>
                       <p className="text-sm font-semibold uppercase">{show.venue}</p>
                       {show.address && <p className="mt-1 text-sm text-muted-foreground">{show.address}</p>}

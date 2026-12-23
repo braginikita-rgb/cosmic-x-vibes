@@ -23,7 +23,7 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
         </div>
 
         <div className="mx-auto mt-10 max-w-4xl text-center">
-          <Title className="sr-only">{artist.name}</Title>
+          <Title className="sr-only">{ru ? "Анонс скоро…" : "Coming soon…"}</Title>
           <video
             aria-label={ru ? "Цепочка SSG с бриллиантами" : "SSG diamond chain"}
             autoPlay

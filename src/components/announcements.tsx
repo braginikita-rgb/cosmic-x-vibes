@@ -5,7 +5,7 @@ import { upcoming } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
 
 export function Announcements() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = useDataText();
 
   return (
@@ -21,6 +21,7 @@ export function Announcements() {
 
       <ul className="divide-y divide-border">
         {upcoming.map((show) => {
+          const title = show.artist === "rocket-lildrughill" ? (lang === "ru" ? "Анонс скоро…" : "Coming soon…") : show.title;
           const item = (
             <>
               <div className="row-span-2 sm:row-span-1">
@@ -31,7 +32,7 @@ export function Announcements() {
               </div>
 
               <h3 className="text-lg transition-colors group-hover:text-accent sm:text-2xl">
-                {show.title}
+                {title}
               </h3>
 
               <div className="col-start-2 sm:col-start-3">

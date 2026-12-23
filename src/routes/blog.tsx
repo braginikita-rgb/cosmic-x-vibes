@@ -9,10 +9,10 @@ import { PresaleAnnounce } from "@/components/presale-announce";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Блог xXx Sound — ROCKET × LILDRUGHILL и INSTASAMKA" },
-      { name: "description", content: "Новости xXx Sound: ROCKET × LILDRUGHILL Europe Tour 2027 и INSTASAMKA World Tour 2027. Анонсы, города и даты концертов." },
-      { property: "og:title", content: "ROCKET × LILDRUGHILL и INSTASAMKA — xXx Sound" },
-      { property: "og:description", content: "Анонсы туров ROCKET × LILDRUGHILL и INSTASAMKA: расписание концертов и старт продаж билетов." },
+      { title: "Блог xXx Sound — анонсы концертов" },
+      { name: "description", content: "Новости xXx Sound: анонсы концертов, города, даты и старт продаж билетов." },
+      { property: "og:title", content: "Блог xXx Sound — анонсы концертов" },
+      { property: "og:description", content: "Анонсы концертов, города, даты и старт продаж билетов." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
