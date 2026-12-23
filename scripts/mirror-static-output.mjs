@@ -46,6 +46,7 @@ const PAGES = [
   "/",
   "/tickets",
   "/rocket-lildrughill",
+  "/ssg",
   "/shop",
   "/blog",
   "/contacts",

@@ -18,6 +18,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RocketLildrughillRouteImport } from './routes/rocket-lildrughill'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SsgRouteImport } from './routes/ssg'
 import { Route as TicketsRouteImport } from './routes/tickets'
 import { Route as ApiPresaleQueueRouteImport } from './routes/api/presale-queue'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -67,6 +68,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SsgRoute = SsgRouteImport.update({
+  id: '/ssg',
+  path: '/ssg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TicketsRoute = TicketsRouteImport.update({
   id: '/tickets',
   path: '/tickets',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/refund-policy': typeof RefundPolicyRoute
   '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
+  '/ssg': typeof SsgRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/refund-policy': typeof RefundPolicyRoute
   '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
+  '/ssg': typeof SsgRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/refund-policy': typeof RefundPolicyRoute
   '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
+  '/ssg': typeof SsgRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/rocket-lildrughill'
     | '/shop'
+    | '/ssg'
     | '/tickets'
     | '/api/presale-queue'
     | '/lovable/email/transactional/preview'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/rocket-lildrughill'
     | '/shop'
+    | '/ssg'
     | '/tickets'
     | '/api/presale-queue'
     | '/lovable/email/transactional/preview'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/rocket-lildrughill'
     | '/shop'
+    | '/ssg'
     | '/tickets'
     | '/api/presale-queue'
     | '/lovable/email/transactional/preview'
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   RefundPolicyRoute: typeof RefundPolicyRoute
   RocketLildrughillRoute: typeof RocketLildrughillRoute
   ShopRoute: typeof ShopRoute
+  SsgRoute: typeof SsgRoute
   TicketsRoute: typeof TicketsRoute
   ApiPresaleQueueRoute: typeof ApiPresaleQueueRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ssg': {
+      id: '/ssg'
+      path: '/ssg'
+      fullPath: '/ssg'
+      preLoaderRoute: typeof SsgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tickets': {
       id: '/tickets'
       path: '/tickets'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundPolicyRoute: RefundPolicyRoute,
   RocketLildrughillRoute: RocketLildrughillRoute,
   ShopRoute: ShopRoute,
+  SsgRoute: SsgRoute,
   TicketsRoute: TicketsRoute,
   ApiPresaleQueueRoute: ApiPresaleQueueRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

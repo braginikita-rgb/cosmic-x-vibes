@@ -19,7 +19,7 @@
 - [x] Verify the refund page, footer link, mobile layout, and build
 
 - [x] Set Rocket × Lildrughill sale countdown to Friday, December 25, 2026, 18:00 Frankfurt time and verify timezone conversion
-- [x] Add the standalone Rocket × Lildrughill announcement page at /rocket-lildrughill and include it in the static export
+- [x] Add the standalone Rocket × Lildrughill announcement page at /rocket-lildrughill with the short /ssg link and include both in the static export
 - [x] PRE ORDER window with consent checkbox, server-side consent check, teaser confirmation email, Privacy Policy section 5
 - [x] Consent migration applied as `drizzle/migrations/0001_presale_queue_consent.sql`; server-only function verified with the service key
 - [x] Fix published Worker startup and verify the published PRE ORDER endpoint without creating entries
