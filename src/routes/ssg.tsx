@@ -4,16 +4,15 @@ import { PresaleAnnounce } from "@/components/presale-announce";
 export const Route = createFileRoute("/ssg")({
   head: () => ({
     meta: [
-      { title: "ROCKET × LILDRUGHILL — Europe Tour 2027 | xXx Sound" },
+      { title: "Анонс скоро… | xXx Sound" },
       {
         name: "description",
-        content:
-          "ROCKET × LILDRUGHILL — Europe Tour 2027: Кёльн, Франкфурт, Прага, Варшава, Братислава, Белград. Таймер до старта продаж и запись PRE ORDER.",
+        content: "Анонс скоро… — xXx Sound.",
       },
-      { property: "og:title", content: "ROCKET × LILDRUGHILL — Europe Tour 2027" },
+      { property: "og:title", content: "Анонс скоро…" },
       {
         property: "og:description",
-        content: "Анонс апрельского тура 2027, таймер до старта продаж и запись PRE ORDER.",
+        content: "Анонс скоро… — xXx Sound.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
