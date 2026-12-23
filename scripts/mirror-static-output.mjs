@@ -45,6 +45,7 @@ async function copyClientTo(targetDir, { clean }) {
 const PAGES = [
   "/",
   "/tickets",
+  "/rocket-lildrughill",
   "/shop",
   "/blog",
   "/contacts",

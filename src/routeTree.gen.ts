@@ -16,6 +16,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as RocketLildrughillRouteImport } from './routes/rocket-lildrughill'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TicketsRouteImport } from './routes/tickets'
 import { Route as ApiPresaleQueueRouteImport } from './routes/api/presale-queue'
@@ -56,6 +57,11 @@ const RefundPolicyRoute = RefundPolicyRouteImport.update({
   path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RocketLildrughillRoute = RocketLildrughillRouteImport.update({
+  id: '/rocket-lildrughill',
+  path: '/rocket-lildrughill',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/rocket-lildrughill': typeof RocketLildrughillRoute
   '/shop': typeof ShopRoute
   '/tickets': typeof TicketsRoute
   '/api/presale-queue': typeof ApiPresaleQueueRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/privacy-policy'
     | '/refund-policy'
+    | '/rocket-lildrughill'
     | '/shop'
     | '/tickets'
     | '/api/presale-queue'
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/privacy-policy'
     | '/refund-policy'
+    | '/rocket-lildrughill'
     | '/shop'
     | '/tickets'
     | '/api/presale-queue'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/privacy-policy'
     | '/refund-policy'
+    | '/rocket-lildrughill'
     | '/shop'
     | '/tickets'
     | '/api/presale-queue'
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   LegalNoticeRoute: typeof LegalNoticeRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
+  RocketLildrughillRoute: typeof RocketLildrughillRoute
   ShopRoute: typeof ShopRoute
   TicketsRoute: typeof TicketsRoute
   ApiPresaleQueueRoute: typeof ApiPresaleQueueRoute
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rocket-lildrughill': {
+      id: '/rocket-lildrughill'
+      path: '/rocket-lildrughill'
+      fullPath: '/rocket-lildrughill'
+      preLoaderRoute: typeof RocketLildrughillRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -264,6 +284,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalNoticeRoute: LegalNoticeRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
+  RocketLildrughillRoute: RocketLildrughillRoute,
   ShopRoute: ShopRoute,
   TicketsRoute: TicketsRoute,
   ApiPresaleQueueRoute: ApiPresaleQueueRoute,

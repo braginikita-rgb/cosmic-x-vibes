@@ -96,8 +96,8 @@ describe("INSTASAMKA World Tour 2027", () => {
   });
 });
 describe("Rocket & Lildrughill April 2027 tour", () => {
-  test("ticket sales start December 23, 2026 at 18:00 Frankfurt time", () => {
-    assert.equal(artistById("rocket-lildrughill")?.saleStartsAt, "2026-12-23T18:00:00+01:00");
+  test("ticket sales start Friday, December 25, 2026 at 18:00 Frankfurt time", () => {
+    assert.equal(artistById("rocket-lildrughill")?.saleStartsAt, "2026-12-25T18:00:00+01:00");
   });
   const shows = upcoming.filter((s) => s.artist === "rocket-lildrughill");
   const expected: [string, string, string][] = [
