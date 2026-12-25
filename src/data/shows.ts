@@ -6,8 +6,8 @@ export const artists: { id: ArtistId; name: string; tour: string; saleStartsAt?:
     id: "rocket-lildrughill",
     name: "ROCKET × LILDRUGHILL",
     tour: "Europe Tour 2027",
-    // Confirmed sale start: Friday, December 25 at 18:00 Frankfurt time (CET).
-    saleStartsAt: "2026-12-25T18:00:00+01:00",
+    // Confirmed sale start: Sunday, December 27 at 18:00 Frankfurt time (CET).
+    saleStartsAt: "2026-12-27T18:00:00+01:00",
   },
   { id: "instasamka", name: "INSTASAMKA", tour: "World Tour 2027" },
   { id: "the-limba", name: "The Limba", tour: "Eastern EU Tour", listed: false },
