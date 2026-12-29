@@ -29,8 +29,8 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <img
-            src="/media/tour-april-2027.webp"
-            srcSet="/media/tour-april-2027-500.webp 500w, /media/tour-april-2027.webp 1086w"
+            src="/media/tour-europe-2027.webp"
+            srcSet="/media/tour-europe-2027-500.webp 500w, /media/tour-europe-2027.webp 1086w"
             sizes="(max-width: 1024px) 100vw, 45vw"
             alt={ru ? "Афиша тура, апрель 2027" : "Tour poster, April 2027"}
             width={1086}
