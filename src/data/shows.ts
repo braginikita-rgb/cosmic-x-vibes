@@ -254,6 +254,7 @@ export const upcoming: Show[] = ([
     city: "Кёльн",
     venue: "BOGEN 2",
     address: "",
+    ticketUrl: "https://shop.weeztix.com/0b3799cb-062f-47e2-a4e1-cd5ed82aaf04",
   },
   {
     id: "19",
@@ -265,7 +266,7 @@ export const upcoming: Show[] = ([
     city: "Франкфурт",
     venue: "DAS BETT",
     address: "",
-    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ffbcee",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-frankfurt-copy-b86344",
   },
   {
     id: "20",
@@ -277,7 +278,7 @@ export const upcoming: Show[] = ([
     city: "Прага",
     venue: "OX Club",
     address: "",
-    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ae27bf",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-prague-copy-aefd6f",
   },
   {
     id: "24",
@@ -289,6 +290,7 @@ export const upcoming: Show[] = ([
     city: "Берлин",
     venue: "The Cloud",
     address: "",
+    ticketUrl: "https://shop.weeztix.com/aefc598e-55b1-4cbe-8a8c-bc95547e1dee",
   },
   {
     id: "21",
@@ -300,6 +302,7 @@ export const upcoming: Show[] = ([
     city: "Варшава",
     venue: "Proxima",
     address: "",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-warsaw-copy-2ef944",
   },
   {
     id: "22",
@@ -322,6 +325,7 @@ export const upcoming: Show[] = ([
     city: "Белград",
     venue: "Zappa Barka",
     address: "",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-belgrade-copy-9a3b1a",
   },
 ] as Show[]).sort((a, b) => sortKey(a) - sortKey(b));
 

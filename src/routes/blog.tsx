@@ -73,7 +73,7 @@ function InstasamkaPost() {
         </h1>
         <p className="mt-6 max-w-3xl text-xl leading-relaxed sm:text-2xl">{copy.lead}</p>
       </header>
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-16">
         <figure className="self-start">
           <img
             src="/media/instasamka-2027.webp"
@@ -84,7 +84,7 @@ function InstasamkaPost() {
             height={800}
             fetchPriority="high"
             decoding="async"
-            className="h-auto w-full"
+            className="mx-auto h-auto w-full max-w-xl"
           />
         </figure>
         <div>

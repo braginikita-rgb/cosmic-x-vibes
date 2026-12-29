@@ -32,7 +32,7 @@ export function ArtistPoster({ artist = "the-limba", id = "tour" }: { artist?: A
   return (
     <section id={id} className="scroll-mt-28 bg-foreground py-20 text-background sm:py-28">
       <div className="mx-auto max-w-7xl px-5">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <figure className="relative">
             <img
               src={poster.url}
@@ -43,7 +43,7 @@ export function ArtistPoster({ artist = "the-limba", id = "tour" }: { artist?: A
               width={768}
               height={config.height}
               loading="lazy"
-              className="w-full object-cover"
+              className="mx-auto w-full max-w-xl object-cover"
             />
             {artist === "the-limba" && <img
               src="/media/xxx-white-small.webp"
