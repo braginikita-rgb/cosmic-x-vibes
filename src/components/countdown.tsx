@@ -18,7 +18,7 @@ export function Countdown({ target, large = false }: { target: string; large?: b
   if (left?.done) {
     return (
       <p className="font-mono text-sm font-bold uppercase tracking-[0.25em] text-accent">
-        {ru ? "Продажа открыта" : "Sales are open"}
+        {ru ? "Билеты в продаже" : "Tickets on sale"}
       </p>
     );
   }
