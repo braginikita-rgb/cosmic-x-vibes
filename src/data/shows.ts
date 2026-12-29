@@ -278,6 +278,17 @@ export const upcoming: Show[] = ([
     address: "",
   },
   {
+    id: "24",
+    date: "10.04",
+    year: 2027,
+    day: "СБ",
+    artist: "rocket-lildrughill",
+    title: "ROCKET × LILDRUGHILL",
+    city: "Берлин",
+    venue: "The Cloud",
+    address: "",
+  },
+  {
     id: "21",
     date: "11.04",
     year: 2027,

@@ -104,11 +104,12 @@ describe("Rocket & Lildrughill April 2027 tour", () => {
     ["Кёльн", "03.04", "BOGEN 2"],
     ["Франкфурт", "04.04", "DAS BETT"],
     ["Прага", "08.04", "OX Club"],
+    ["Берлин", "10.04", "The Cloud"],
     ["Варшава", "11.04", "Proxima"],
     ["Братислава", "18.04", "Majestic"],
     ["Белград", "19.04", "Zappa Barka"],
   ];
-  test("has six shows", () => assert.equal(shows.length, 6));
+  test("has seven shows, as on the poster", () => assert.equal(shows.length, 7));
   for (const [city, date, venue] of expected) {
     test(`${city} is ${date} at ${venue}`, () => {
       const s = shows.find((x) => x.city === city);
