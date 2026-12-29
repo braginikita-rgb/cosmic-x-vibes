@@ -32,15 +32,13 @@ export const Route = createFileRoute("/tickets")({
 });
 
 function Tickets() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const d = useDataText();
   const { artist } = Route.useSearch();
   const visible = artist ? ticketArtists.filter((a) => a.id === artist) : ticketArtists;
   const chip =
     "border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors";
   const isTeaser = (id: ArtistId) => id === "rocket-lildrughill";
-  const artistName = (id: ArtistId, name: string) =>
-    isTeaser(id) ? (lang === "ru" ? "Анонс скоро…" : "Coming soon…") : name;
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-20">
@@ -63,7 +61,7 @@ function Tickets() {
             search={{ artist: a.id }}
             className={`${chip} ${artist === a.id ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent hover:text-accent"}`}
           >
-            {artistName(a.id, a.name)} <span className="opacity-60">· {showsByArtist(a.id).length}</span>
+            {a.name} <span className="opacity-60">· {showsByArtist(a.id).length}</span>
           </Link>
         ))}
       </nav>
