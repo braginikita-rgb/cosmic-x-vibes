@@ -118,14 +118,14 @@ describe("Rocket & Lildrughill April 2027 tour", () => {
       assert.equal(s?.year, 2027);
     });
   }
-  test("six cities link to their own sales pages; Bratislava keeps the queue", () => {
+  test("all seven cities link to their own sales pages", () => {
     const link = (city: string) => shows.find((s) => s.city === city)?.ticketUrl;
     assert.equal(link("Кёльн"), "https://shop.weeztix.com/0b3799cb-062f-47e2-a4e1-cd5ed82aaf04");
     assert.equal(link("Франкфурт"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-frankfurt-copy-b86344");
     assert.equal(link("Прага"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-prague-copy-aefd6f");
     assert.equal(link("Берлин"), "https://shop.weeztix.com/aefc598e-55b1-4cbe-8a8c-bc95547e1dee");
     assert.equal(link("Варшава"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-warsaw-copy-2ef944");
+    assert.equal(link("Братислава"), "https://shop.weeztix.com/53cd0452-eb36-11f0-a9cb-7e126431635e");
     assert.equal(link("Белград"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-belgrade-copy-9a3b1a");
-    assert.equal(link("Братислава"), undefined);
   });
 });

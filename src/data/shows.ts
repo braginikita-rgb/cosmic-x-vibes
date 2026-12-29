@@ -314,6 +314,7 @@ export const upcoming: Show[] = ([
     city: "Братислава",
     venue: "Majestic",
     address: "",
+    ticketUrl: "https://shop.weeztix.com/53cd0452-eb36-11f0-a9cb-7e126431635e",
   },
   {
     id: "23",
