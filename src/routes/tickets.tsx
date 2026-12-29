@@ -3,6 +3,26 @@ import { showsByArtist, ticketArtists, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
 import { QueueButton } from "@/components/queue-button";
 
+/** Tickets page layout: artist name on the left, tour poster on the right. */
+const posters: Partial<
+  Record<ArtistId, { src: string; small: string; smallWidth: number; width: number; height: number }>
+> = {
+  instasamka: {
+    src: "/media/instasamka-2027.webp",
+    small: "/media/instasamka-2027-400.webp",
+    smallWidth: 400,
+    width: 768,
+    height: 800,
+  },
+  "rocket-lildrughill": {
+    src: "/media/tour-europe-2027.webp",
+    small: "/media/tour-europe-2027-500.webp",
+    smallWidth: 500,
+    width: 1086,
+    height: 1448,
+  },
+};
+
 const artistIds = ticketArtists.map((a) => a.id);
 
 export const Route = createFileRoute("/tickets")({
@@ -65,22 +85,37 @@ function Tickets() {
         ))}
       </nav>
 
-      {visible.map((a) => {
+      {visible.map((a, index) => {
         const shows = showsByArtist(a.id);
+        const poster = posters[a.id];
         return (
           <section key={a.id} className="mt-14" aria-labelledby={`artist-${a.id}`}>
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-foreground pb-4">
-              <div>
+            <div className="grid gap-6 border-b-2 border-foreground pb-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-10">
+              <div className="min-w-0">
                 {!isTeaser(a.id) && (
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
                 )}
-                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl">
+                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl lg:text-6xl">
                   {a.name}
                 </h2>
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                  {shows.length} {t("tickets.dates")}
+                </p>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                {shows.length} {t("tickets.dates")}
-              </p>
+              {poster && (
+                <img
+                  src={poster.src}
+                  srcSet={`${poster.small} ${poster.smallWidth}w, ${poster.src} ${poster.width}w`}
+                  sizes="(max-width: 640px) 100vw, 320px"
+                  width={poster.width}
+                  height={poster.height}
+                  alt={`${a.name} — ${a.tour}`}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                  className="h-auto w-full max-w-sm sm:w-60 lg:w-80"
+                />
+              )}
             </div>
             <ul>
               {shows.map((show) => {
