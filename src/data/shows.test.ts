@@ -118,7 +118,10 @@ describe("Rocket & Lildrughill April 2027 tour", () => {
       assert.equal(s?.year, 2027);
     });
   }
-  test("no buy links before sales open", () => {
-    assert.ok(shows.every((s) => !s.ticketUrl));
+  test("Frankfurt and Prague link to their own sales pages, the other cities have no buy link yet", () => {
+    const link = (city: string) => shows.find((s) => s.city === city)?.ticketUrl;
+    assert.equal(link("Франкфурт"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ffbcee");
+    assert.equal(link("Прага"), "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ae27bf");
+    for (const city of ["Кёльн", "Берлин", "Варшава", "Братислава", "Белград"]) assert.equal(link(city), undefined);
   });
 });

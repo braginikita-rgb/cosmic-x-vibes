@@ -64,7 +64,18 @@ export function PresaleAnnounce({ news = false }: { news?: boolean }) {
                       {show.venue}
                     </p>
                   </div>
-                  <QueueButton artist={ARTIST} label="PRE ORDER" small />
+                  {show.ticketUrl ? (
+                    <a
+                      href={show.ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-accent px-5 py-2 text-center font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-accent-foreground transition-opacity hover:opacity-90"
+                    >
+                      {ru ? "Купить" : "Buy"}
+                    </a>
+                  ) : (
+                    <QueueButton artist={ARTIST} label="PRE ORDER" small />
+                  )}
                 </li>
               ))}
             </ul>

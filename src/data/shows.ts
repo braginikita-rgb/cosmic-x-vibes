@@ -265,6 +265,7 @@ export const upcoming: Show[] = ([
     city: "Франкфурт",
     venue: "DAS BETT",
     address: "",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ffbcee",
   },
   {
     id: "20",
@@ -276,6 +277,7 @@ export const upcoming: Show[] = ([
     city: "Прага",
     venue: "OX Club",
     address: "",
+    ticketUrl: "https://music.sphere.art/music/concerts/rocket-lildrughill-tour-cologne-copy-ae27bf",
   },
   {
     id: "24",
