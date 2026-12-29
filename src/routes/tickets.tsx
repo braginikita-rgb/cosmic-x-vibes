@@ -75,8 +75,8 @@ function Tickets() {
                 {!isTeaser(a.id) && (
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
                 )}
-                <h2 id={`artist-${a.id}`} className={`${isTeaser(a.id) ? "" : "mt-1 "}text-3xl sm:text-5xl`}>
-                  {isTeaser(a.id) ? a.tour : a.name}
+                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl">
+                  {a.name}
                 </h2>
               </div>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
