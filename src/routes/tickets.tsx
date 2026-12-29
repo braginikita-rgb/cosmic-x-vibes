@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { showsByArtist, ticketArtists, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
-import { Countdown } from "@/components/countdown";
 import { QueueButton } from "@/components/queue-button";
 
 const artistIds = ticketArtists.map((a) => a.id);
@@ -83,12 +82,6 @@ function Tickets() {
                 {shows.length} {t("tickets.dates")}
               </p>
             </div>
-            {a.saleStartsAt && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-5 bg-foreground px-5 py-5 text-background">
-                <Countdown target={a.saleStartsAt} showDoneLabel={false} />
-                <QueueButton artist={a.id} />
-              </div>
-            )}
             <ul>
               {shows.map((show) => {
                 const row = (
