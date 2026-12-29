@@ -3,7 +3,7 @@ import { showsByArtist, ticketArtists, type ArtistId } from "@/data/shows";
 import { useDataText, useI18n } from "@/lib/i18n";
 import { QueueButton } from "@/components/queue-button";
 
-/** Tickets page layout: artist name on the left, tour poster on the right. */
+/** Tickets page layout: artist tour poster on the left, name and cities (smaller text) on the right. */
 const posters: Partial<
   Record<ArtistId, { src: string; small: string; smallWidth: number; width: number; height: number }>
 > = {
@@ -90,39 +90,39 @@ function Tickets() {
         const poster = posters[a.id];
         return (
           <section key={a.id} className="mt-14" aria-labelledby={`artist-${a.id}`}>
-            <div className="grid gap-6 border-b-2 border-foreground pb-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-10">
-              <div className="min-w-0">
-                {!isTeaser(a.id) && (
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
-                )}
-                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl lg:text-6xl">
-                  {a.name}
-                </h2>
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                  {shows.length} {t("tickets.dates")}
-                </p>
-              </div>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
               {poster && (
                 <img
                   src={poster.src}
                   srcSet={`${poster.small} ${poster.smallWidth}w, ${poster.src} ${poster.width}w`}
-                  sizes="(max-width: 640px) 100vw, 320px"
+                  sizes="(max-width: 1024px) 100vw, 560px"
                   width={poster.width}
                   height={poster.height}
                   alt={`${a.name} — ${a.tour}`}
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "auto"}
                   decoding="async"
-                  className="h-auto w-full max-w-sm sm:w-60 lg:w-80"
+                  className="mx-auto h-auto w-full max-w-xl lg:sticky lg:top-40"
                 />
               )}
-            </div>
+              <div className="min-w-0">
+                <div className="border-b-2 border-foreground pb-4">
+                  {!isTeaser(a.id) && (
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
+                  )}
+                  <h2 id={`artist-${a.id}`} className="mt-1 text-2xl sm:text-3xl">
+                    {a.name}
+                  </h2>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                    {shows.length} {t("tickets.dates")}
+                  </p>
+                </div>
             <ul>
               {shows.map((show) => {
                 const row = (
                   <>
                     <span>
-                      <span className="block font-display text-3xl">{show.date}</span>
+                      <span className="block font-display text-2xl">{show.date}</span>
                       <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                         {d.day(show.day)} · {show.year}
                       </span>
@@ -131,7 +131,7 @@ function Tickets() {
                       {!isTeaser(a.id) && (
                         <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.name}</p>
                       )}
-                      <h3 className="mt-1 text-xl">{d.city(show.city)}</h3>
+                      <h3 className="mt-1 text-lg">{d.city(show.city)}</h3>
                       <p className="text-sm font-semibold uppercase">{show.venue}</p>
                       {show.address && <p className="mt-1 text-sm text-muted-foreground">{show.address}</p>}
                     </div>
@@ -160,13 +160,13 @@ function Tickets() {
                         href={show.ticketUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-border py-7 transition-colors hover:bg-accent/5 sm:grid-cols-[120px_1fr_auto] sm:items-center"
+                        className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-border py-5 transition-colors hover:bg-accent/5 sm:grid-cols-[96px_1fr_auto] sm:items-center"
                       >
                         {row}
                         {cta}
                       </a>
                     ) : (
-                      <div className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-border py-7 sm:grid-cols-[120px_1fr_auto] sm:items-center">
+                      <div className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-border py-5 sm:grid-cols-[96px_1fr_auto] sm:items-center">
                         {row}
                         {cta}
                       </div>
@@ -175,6 +175,8 @@ function Tickets() {
                 );
               })}
             </ul>
+              </div>
+            </div>
           </section>
         );
       })}
