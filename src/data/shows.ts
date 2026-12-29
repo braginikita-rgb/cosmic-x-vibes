@@ -312,7 +312,7 @@ export const upcoming: Show[] = ([
     artist: "rocket-lildrughill",
     title: "ROCKET × LILDRUGHILL",
     city: "Братислава",
-    venue: "Majestic",
+    venue: "Majestic Music Club",
     address: "",
     ticketUrl: "https://shop.weeztix.com/53cd0452-eb36-11f0-a9cb-7e126431635e",
   },

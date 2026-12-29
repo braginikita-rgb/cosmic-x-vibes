@@ -106,7 +106,7 @@ describe("Rocket & Lildrughill April 2027 tour", () => {
     ["Прага", "08.04", "OX Club"],
     ["Берлин", "10.04", "The Cloud"],
     ["Варшава", "11.04", "Proxima"],
-    ["Братислава", "18.04", "Majestic"],
+    ["Братислава", "18.04", "Majestic Music Club"],
     ["Белград", "19.04", "Zappa Barka"],
   ];
   test("has seven shows, as on the poster", () => assert.equal(shows.length, 7));
