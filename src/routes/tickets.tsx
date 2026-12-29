@@ -38,8 +38,9 @@ function Tickets() {
   const visible = artist ? ticketArtists.filter((a) => a.id === artist) : ticketArtists;
   const chip =
     "border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors";
+  const isTeaser = (id: ArtistId) => id === "rocket-lildrughill";
   const artistName = (id: ArtistId, name: string) =>
-    id === "rocket-lildrughill" ? (lang === "ru" ? "Анонс скоро…" : "Coming soon…") : name;
+    isTeaser(id) ? (lang === "ru" ? "Анонс скоро…" : "Coming soon…") : name;
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-20">
@@ -73,8 +74,12 @@ function Tickets() {
           <section key={a.id} className="mt-14" aria-labelledby={`artist-${a.id}`}>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-foreground pb-4">
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
-                <h2 id={`artist-${a.id}`} className="mt-1 text-3xl sm:text-5xl">{artistName(a.id, a.name)}</h2>
+                {!isTeaser(a.id) && (
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.tour}</p>
+                )}
+                <h2 id={`artist-${a.id}`} className={`${isTeaser(a.id) ? "" : "mt-1 "}text-3xl sm:text-5xl`}>
+                  {isTeaser(a.id) ? a.tour : a.name}
+                </h2>
               </div>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 {shows.length} {t("tickets.dates")}
@@ -97,7 +102,9 @@ function Tickets() {
                       </span>
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{artistName(a.id, a.name)}</p>
+                      {!isTeaser(a.id) && (
+                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">{a.name}</p>
+                      )}
                       <h3 className="mt-1 text-xl">{d.city(show.city)}</h3>
                       <p className="text-sm font-semibold uppercase">{show.venue}</p>
                       {show.address && <p className="mt-1 text-sm text-muted-foreground">{show.address}</p>}
