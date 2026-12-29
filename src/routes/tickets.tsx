@@ -85,7 +85,7 @@ function Tickets() {
             </div>
             {a.saleStartsAt && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-5 bg-foreground px-5 py-5 text-background">
-                <Countdown target={a.saleStartsAt} />
+                <Countdown target={a.saleStartsAt} showDoneLabel={false} />
                 <QueueButton artist={a.id} />
               </div>
             )}

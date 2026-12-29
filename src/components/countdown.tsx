@@ -3,7 +3,15 @@ import { timeLeft, type TimeLeft } from "@/lib/countdown";
 import { useI18n } from "@/lib/i18n";
 
 /** Counts down to the ticket sale start. Renders dashes until the browser clock is read. */
-export function Countdown({ target, large = false }: { target: string; large?: boolean }) {
+export function Countdown({
+  target,
+  large = false,
+  showDoneLabel = true,
+}: {
+  target: string;
+  large?: boolean;
+  showDoneLabel?: boolean;
+}) {
   const { lang } = useI18n();
   const [left, setLeft] = useState<TimeLeft | null>(null);
 
@@ -16,6 +24,7 @@ export function Countdown({ target, large = false }: { target: string; large?: b
 
   const ru = lang === "ru";
   if (left?.done) {
+    if (!showDoneLabel) return null;
     return (
       <p className="font-mono text-sm font-bold uppercase tracking-[0.25em] text-accent">
         {ru ? "Билеты в продаже" : "Tickets on sale"}
